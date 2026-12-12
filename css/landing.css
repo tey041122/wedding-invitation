@@ -146,25 +146,6 @@ body.gatefold-revealing .cover-lang-float {
   border: 2.5px solid #FFF8EA;
 }
 
-.revealed-portrait-flower {
-  position: absolute;
-  bottom: -14px;
-  width: clamp(64px, 16vw, 82px);
-  height: auto;
-  pointer-events: none;
-  filter: drop-shadow(0 6px 12px rgba(66, 0, 12, 0.16));
-}
-
-.revealed-portrait-flower--left {
-  left: -26px;
-  transform: rotate(-14deg);
-}
-
-.revealed-portrait-flower--right {
-  right: -26px;
-  transform: scaleX(-1) rotate(-14deg);
-}
-
 .revealed-date-lead {
   font-weight: 700;
   color: var(--burgundy);
@@ -206,18 +187,6 @@ body.gatefold-revealing .cover-lang-float {
   border-radius: calc(var(--radius-lg) - 6px);
   pointer-events: none;
 }
-
-.summary-kbach {
-  position: absolute;
-  bottom: 4px;
-  width: 96px;
-  height: auto;
-  opacity: 0.65;
-  pointer-events: none;
-}
-
-.summary-kbach--bl { left: 4px; }
-.summary-kbach--br { right: 4px; transform: scaleX(-1); }
 
 .summary-kicker {
   font-family: var(--font-kh-display);
@@ -291,19 +260,6 @@ body.lang-en .summary-kicker {
   min-height: 44px;
   padding: 0.65rem 1.25rem;
   font-size: 0.94rem;
-}
-
-.revealed-angkor-footer {
-  width: min(360px, 88vw);
-  margin: 0.4rem auto 0.65rem;
-  opacity: 0.78;
-  pointer-events: none;
-}
-
-.revealed-angkor-footer img {
-  width: 100%;
-  max-height: 118px;
-  object-fit: contain;
 }
 
 .replay-cover-btn {

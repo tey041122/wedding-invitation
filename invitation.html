@@ -25,9 +25,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Moul&family=Noto+Serif+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/style.css?v=20261213c">
-  <link rel="stylesheet" href="css/invitation.css?v=20261213c">
-  <link rel="stylesheet" href="css/responsive.css?v=20261213c">
+  <link rel="stylesheet" href="css/style.css?v=20261213d">
+  <link rel="stylesheet" href="css/invitation.css?v=20261213d">
+  <link rel="stylesheet" href="css/responsive.css?v=20261213d">
 </head>
 <body class="invitation-body lang-kh">
   <!-- Gold Scroll Progress Bar -->
@@ -117,30 +117,23 @@
 
   <main>
     <!-- ====================================================================
-         SECTION 1: CINEMATIC HERO WITH COUPLE SLIDESHOW & ARCHED PORTRAIT
+         SECTION 1: HERO INTRODUCTION & LIVE COUNTDOWN (Unique Images Only)
          ==================================================================== -->
     <section id="intro" class="hero-intro">
-      <!-- Ken Burns Pre-Wedding Slideshow Backdrop -->
-      <div class="hero-slideshow" id="hero-slideshow" aria-hidden="true">
-        <img class="hero-slide is-active" src="assets/images/photos/_dsc3307.jpg" alt="">
-        <img class="hero-slide" src="assets/images/photos/dsc_3670.jpg" alt="">
-        <img class="hero-slide" src="assets/images/photos/_dsc3612.jpg" alt="">
+      <div class="hero-intro__bg" aria-hidden="true">
+        <img src="assets/images/champagne-silk-bg.jpg" alt="">
       </div>
       <div class="hero-intro__veil" aria-hidden="true"></div>
 
       <div class="container hero-layout">
-        <!-- Featured Arched Couple Portrait with Rumduol Blossoms -->
+        <!-- Single Featured Arched Couple Portrait (Used Only Here) -->
         <div class="hero-photo-card">
           <div class="hero-photo-arch">
-            <div class="hero-photo-arch-inner" id="hero-card-slideshow">
-              <img class="hero-card-slide is-active" src="assets/images/photos/img_6283.jpg" alt="Hoeng Kimheng and Khom Seavlin in golden Khmer silk at Angkor Wat">
-              <img class="hero-card-slide" src="assets/images/photos/img_6262.jpg" alt="Hoeng Kimheng and Khom Seavlin walking together at Angkor temple">
-              <img class="hero-card-slide" src="assets/images/photos/img_6303.jpg" alt="Hoeng Kimheng and Khom Seavlin in wedding gown and tuxedo">
+            <div class="hero-photo-arch-inner">
+              <img class="hero-card-slide is-active" src="assets/images/photos/_dsc3307.jpg" alt="Hoeng Kimheng and Khom Seavlin in golden Khmer attire at Angkor Wat">
             </div>
           </div>
           <span class="hero-photo-badge">ANGKOR WAT • PRE-WEDDING</span>
-          <img class="hero-photo-rumduol hero-photo-rumduol--left" src="assets/images/rumduol-single.png" alt="" aria-hidden="true">
-          <img class="hero-photo-rumduol hero-photo-rumduol--right" src="assets/images/rumduol-single.png" alt="" aria-hidden="true">
         </div>
 
         <!-- Couple Details, Date Ribbon & Live Countdown -->
@@ -232,22 +225,6 @@
               បុត្រារបស់ លោក ស សាលី និង លោកស្រី អ៊ុក សុទ្ធី — ពោរពេញដោយការគោរព ទំនួលខុសត្រូវ និងក្តីស្រឡាញ់ដ៏ស្មោះស្ម័គ្រ។
             </p>
           </article>
-        </div>
-
-        <!-- Pre-Wedding Lookbook Trio inside Our Story -->
-        <div class="story-photo-trio reveal">
-          <div class="story-trio-card">
-            <img src="assets/images/photos/_dsc3307.jpg" alt="Couple in golden Khmer silk at Angkor Wat" loading="lazy">
-            <span class="story-trio-card__tag" data-i18n="storyTag1">ឈុតប្រពៃណីមាស • Angkor Wat</span>
-          </div>
-          <div class="story-trio-card">
-            <img src="assets/images/photos/_dsc3612.jpg" alt="Couple in emerald and silver silk by temple pillars" loading="lazy">
-            <span class="story-trio-card__tag" data-i18n="storyTag2">ឈុតសូត្របៃតង • Temple Colonnade</span>
-          </div>
-          <div class="story-trio-card">
-            <img src="assets/images/photos/img_6303.jpg" alt="Couple in modern wedding gown and tuxedo" loading="lazy">
-            <span class="story-trio-card__tag" data-i18n="storyTag3">រ៉ូបអាពាហ៍ពិពាហ៍ • Forever</span>
-          </div>
         </div>
 
         <!-- Configurable Relationship Timeline -->
@@ -469,7 +446,11 @@
 
           <div class="location-map-frame" id="location-map-frame">
             <div class="location-map-placeholder">
-              <img src="assets/images/angkor-wat-card.jpg" alt="Cambodia cultural venue placeholder">
+              <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true" style="margin-bottom: 1rem;">
+                <circle cx="32" cy="32" r="30" fill="rgba(128, 0, 32, 0.08)" stroke="#D6B477" stroke-width="1.5"/>
+                <path d="M32 14C24.82 14 19 19.82 19 27c0 9.65 13 23 13 23s13-13.35 13-23c0-7.18-5.82-13-13-13z" fill="#800020" stroke="#D6B477" stroke-width="1.5"/>
+                <circle cx="32" cy="27" r="4.5" fill="#FFF8EA" stroke="#D6B477" stroke-width="1.2"/>
+              </svg>
               <h4 style="color: var(--burgundy); margin-bottom: 0.4rem;" data-i18n="mapPendingTitle">ផែនទី Google Maps នឹងបង្ហាញនៅទីនេះ</h4>
               <p style="color: var(--ink-muted); font-size: 0.92rem; max-width: 360px;" data-i18n="mapPendingDesc">
                 នៅពេលទីតាំងមង្គលការត្រូវបានកំណត់រួចរាល់ ផែនទីអន្តរកម្ម និងប៊ូតុងនាំផ្លូវនឹងដំណើរការដោយស្វ័យប្រវត្តិ។
@@ -510,54 +491,44 @@
         </div>
 
         <div class="gallery-grid reveal" id="gallery-grid">
-          <figure class="gallery-item gallery-item--center" data-category="traditional" data-index="0" tabindex="0">
-            <img src="assets/images/photos/_dsc3307.jpg" alt="Hoeng Kimheng and Khom Seavlin in golden Khmer attire at Angkor Wat" loading="lazy">
-            <figcaption class="gallery-item__caption" data-i18n="galCap1">ឈុតប្រពៃណីខ្មែរពណ៌មាសនៅមុខប្រាសាទអង្គរវត្ត</figcaption>
+          <figure class="gallery-item" data-category="traditional" data-index="0" tabindex="0">
+            <img src="assets/images/photos/_dsc3612.jpg" alt="Couple in emerald and champagne silk by Angkor sandstone pillars" loading="lazy">
+            <figcaption class="gallery-item__caption" data-i18n="galCap1">ឈុតហូលផាមួងបៃតង និងសូត្រប្រាក់នៅថែវប្រាសាទ</figcaption>
           </figure>
 
           <figure class="gallery-item" data-category="traditional" data-index="1" tabindex="0">
-            <img src="assets/images/photos/img_6283.jpg" alt="Couple holding jasmine garland in traditional golden silk at Angkor Wat" loading="lazy">
-            <figcaption class="gallery-item__caption" data-i18n="galCap2">កាន់ដៃគ្នាយ៉ាងកក់ក្តៅក្នុងសម្លៀកបំពាក់ប្រពៃណីខ្មែរ</figcaption>
-          </figure>
-
-          <figure class="gallery-item" data-category="traditional" data-index="2" tabindex="0">
-            <img src="assets/images/photos/img_6248.jpg" alt="Smiling couple portrait at Angkor Wat" loading="lazy">
-            <figcaption class="gallery-item__caption" data-i18n="galCap3">ស្នាមញញឹមពោរពេញដោយក្តីស្រឡាញ់</figcaption>
-          </figure>
-
-          <figure class="gallery-item" data-category="traditional" data-index="3" tabindex="0">
-            <img src="assets/images/photos/_dsc3612.jpg" alt="Couple in emerald and champagne silk by Angkor sandstone pillars" loading="lazy">
-            <figcaption class="gallery-item__caption" data-i18n="galCap4">ឈុតហូលផាមួងបៃតង និងសូត្រប្រាក់នៅថែវប្រាសាទ</figcaption>
-          </figure>
-
-          <figure class="gallery-item" data-category="traditional" data-index="4" tabindex="0">
             <img src="assets/images/photos/img_6262.jpg" alt="Couple walking hand in hand along ancient Khmer temple causeway" loading="lazy">
-            <figcaption class="gallery-item__caption" data-i18n="galCap5">ដំណើរកាន់ដៃគ្នាលើស្ពានប្រាសាទបុរាណ</figcaption>
+            <figcaption class="gallery-item__caption" data-i18n="galCap2">ដំណើរកាន់ដៃគ្នាលើស្ពានប្រាសាទបុរាណ</figcaption>
           </figure>
 
-          <figure class="gallery-item gallery-item--center" data-category="modern" data-index="5" tabindex="0">
+          <figure class="gallery-item gallery-item--center" data-category="modern" data-index="2" tabindex="0">
             <img src="assets/images/photos/dsc_3670.jpg" alt="Couple in white gown and black tuxedo on sunlit Angkor lawn" loading="lazy">
-            <figcaption class="gallery-item__caption" data-i18n="galCap6">រ៉ូបកូនក្រមុំពណ៌ស និងឈុតអាវធំក្រោមម្លប់ឈើ</figcaption>
+            <figcaption class="gallery-item__caption" data-i18n="galCap3">រ៉ូបកូនក្រមុំពណ៌ស និងឈុតអាវធំក្រោមម្លប់ឈើ</figcaption>
           </figure>
 
-          <figure class="gallery-item" data-category="modern" data-index="6" tabindex="0">
+          <figure class="gallery-item" data-category="modern" data-index="3" tabindex="0">
             <img src="assets/images/photos/_dsc3792.jpg" alt="Bride looking back lovingly at groom in Angkor forest park" loading="lazy">
-            <figcaption class="gallery-item__caption" data-i18n="galCap7">ភាពរ៉ូមែនទិកក្រោមពន្លឺថ្ងៃដ៏ស្រស់ស្អាត</figcaption>
+            <figcaption class="gallery-item__caption" data-i18n="galCap4">ភាពរ៉ូមែនទិកក្រោមពន្លឺថ្ងៃដ៏ស្រស់ស្អាត</figcaption>
           </figure>
 
-          <figure class="gallery-item" data-category="modern" data-index="7" tabindex="0">
+          <figure class="gallery-item" data-category="modern" data-index="4" tabindex="0">
             <img src="assets/images/photos/img_6303.jpg" alt="Couple walking together in wedding gown and tuxedo" loading="lazy">
-            <figcaption class="gallery-item__caption" data-i18n="galCap8">សន្យាដើររួមផ្លូវជីវិតជាមួយគ្នាជារៀងរហូត</figcaption>
+            <figcaption class="gallery-item__caption" data-i18n="galCap5">សន្យាដើររួមផ្លូវជីវិតជាមួយគ្នាជារៀងរហូត</figcaption>
           </figure>
 
-          <figure class="gallery-item gallery-item--center" data-category="details" data-index="8" tabindex="0">
+          <figure class="gallery-item gallery-item--center" data-category="traditional" data-index="5" tabindex="0">
+            <img src="assets/images/angkor-colonnade-gold.jpg" alt="Sunlit Angkor sandstone colonnade" loading="lazy">
+            <figcaption class="gallery-item__caption" data-i18n="galCap6">សម្រស់ស្ថាបត្យកម្មអង្គរពេលថ្ងៃលិច</figcaption>
+          </figure>
+
+          <figure class="gallery-item gallery-item--center" data-category="details" data-index="6" tabindex="0">
             <img src="assets/images/khmer-ceremony-gold.jpg" alt="Traditional Cambodian golden ceremonial phan" loading="lazy">
-            <figcaption class="gallery-item__caption" data-i18n="galCap9">ជើងពានមាស និងគ្រឿងសក្ការៈប្រពៃណីខ្មែរ</figcaption>
+            <figcaption class="gallery-item__caption" data-i18n="galCap7">ជើងពានមាស និងគ្រឿងសក្ការៈប្រពៃណីខ្មែរ</figcaption>
           </figure>
 
-          <figure class="gallery-item gallery-item--center" data-category="details" data-index="9" tabindex="0">
+          <figure class="gallery-item gallery-item--center" data-category="details" data-index="7" tabindex="0">
             <img src="assets/images/wedding-rings-detail.jpg" alt="Gold wedding rings on Khmer lotus bowl" loading="lazy">
-            <figcaption class="gallery-item__caption" data-i18n="galCap10">ចិញ្ចៀនមង្គលមាសលើផ្កាឈូក</figcaption>
+            <figcaption class="gallery-item__caption" data-i18n="galCap8">ចិញ្ចៀនមង្គលមាសលើផ្កាឈូក</figcaption>
           </figure>
         </div>
       </div>
@@ -747,13 +718,13 @@
   <button type="button" class="back-to-top" id="back-to-top" aria-label="Scroll back to top">&#8593;</button>
 
   <!-- Scripts (Classic order + cache version for file:// and GitHub Pages) -->
-  <script defer src="js/config.js?v=20261213c"></script>
-  <script defer src="js/language.js?v=20261213c"></script>
-  <script defer src="js/animation.js?v=20261213c"></script>
-  <script defer src="js/countdown.js?v=20261213c"></script>
-  <script defer src="js/gallery.js?v=20261213c"></script>
-  <script defer src="js/supabase.js?v=20261213c"></script>
-  <script defer src="js/rsvp.js?v=20261213c"></script>
-  <script defer src="js/main.js?v=20261213c"></script>
+  <script defer src="js/config.js?v=20261213d"></script>
+  <script defer src="js/language.js?v=20261213d"></script>
+  <script defer src="js/animation.js?v=20261213d"></script>
+  <script defer src="js/countdown.js?v=20261213d"></script>
+  <script defer src="js/gallery.js?v=20261213d"></script>
+  <script defer src="js/supabase.js?v=20261213d"></script>
+  <script defer src="js/rsvp.js?v=20261213d"></script>
+  <script defer src="js/main.js?v=20261213d"></script>
 </body>
 </html>
