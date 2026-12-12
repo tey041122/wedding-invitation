@@ -297,6 +297,7 @@ body.gatefold-revealing .cover-lang-float {
   position: absolute;
   top: 50%;
   width: min(410px, 90vw);
+  height: min(792px, 93vh);
   height: min(792px, 93dvh);
   background:
     radial-gradient(circle at 50% 35%, #FFFDF9 0%, #FAF4E8 62%, #F3E9D7 100%);
@@ -409,6 +410,7 @@ body.gatefold-revealing .cover-lang-float {
   position: relative;
   z-index: 8;
   width: min(410px, 90vw);
+  height: min(792px, 93vh);
   height: min(792px, 93dvh);
   display: flex;
   flex-direction: column;
