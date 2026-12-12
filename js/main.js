@@ -157,6 +157,9 @@
     App.Animation.initFloatingPetals();
     App.Animation.initScrollReveal();
     App.Animation.initHeaderAndScrollTop();
+    if (typeof App.Animation.initHeroSlideshow === 'function') {
+      App.Animation.initHeroSlideshow();
+    }
     App.Animation.initNavigationDrawer();
     App.Animation.initBackgroundMusic();
     App.Animation.initEntranceNavigation(App.Language.getCurrentLanguage);

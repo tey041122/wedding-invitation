@@ -91,11 +91,37 @@
   function initHeaderAndScrollTop() {
     var header = document.getElementById('main-header');
     var backToTop = document.getElementById('back-to-top');
+    var progressBar = document.getElementById('scroll-progress-bar');
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.header-nav a[href^="#"]'));
+    var sections = navLinks
+      .map(function (link) {
+        var id = link.getAttribute('href').slice(1);
+        return document.getElementById(id);
+      })
+      .filter(Boolean);
 
     var onScroll = function () {
       var y = global.scrollY || global.pageYOffset;
       if (header) header.classList.toggle('is-scrolled', y > 24);
       if (backToTop) backToTop.classList.toggle('is-visible', y > 420);
+
+      if (progressBar) {
+        var docH = document.documentElement.scrollHeight - (global.innerHeight || 0);
+        var ratio = docH > 0 ? Math.min(1, Math.max(0, y / docH)) : 0;
+        progressBar.style.transform = 'scaleX(' + ratio + ')';
+      }
+
+      if (sections.length) {
+        var currentId = sections[0].id;
+        sections.forEach(function (sec) {
+          if (sec.getBoundingClientRect().top <= 140) {
+            currentId = sec.id;
+          }
+        });
+        navLinks.forEach(function (link) {
+          link.classList.toggle('is-active', link.getAttribute('href') === '#' + currentId);
+        });
+      }
     };
 
     global.addEventListener('scroll', onScroll, { passive: true });
@@ -106,6 +132,27 @@
         global.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
       });
     }
+  }
+
+  function initHeroSlideshow() {
+    var bgSlides = document.querySelectorAll('#hero-slideshow .hero-slide');
+    var cardSlides = document.querySelectorAll('#hero-card-slideshow .hero-card-slide');
+    if ((!bgSlides.length && !cardSlides.length) || prefersReducedMotion()) return;
+
+    var idx = 0;
+    global.setInterval(function () {
+      idx += 1;
+      if (bgSlides.length) {
+        bgSlides.forEach(function (el, i) {
+          el.classList.toggle('is-active', i === idx % bgSlides.length);
+        });
+      }
+      if (cardSlides.length) {
+        cardSlides.forEach(function (el, i) {
+          el.classList.toggle('is-active', i === idx % cardSlides.length);
+        });
+      }
+    }, 4800);
   }
 
   function initNavigationDrawer() {
@@ -429,6 +476,7 @@
     initFloatingPetals: initFloatingPetals,
     initScrollReveal: initScrollReveal,
     initHeaderAndScrollTop: initHeaderAndScrollTop,
+    initHeroSlideshow: initHeroSlideshow,
     initNavigationDrawer: initNavigationDrawer,
     initBackgroundMusic: initBackgroundMusic,
     initEntranceNavigation: initEntranceNavigation,
