@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Landing Page (index.html) – Arched Khmer Gatefold & Smooth Ribbon Motion
+   Landing Page (index.html) – Refined Cambodian Rumduol & Kbach Card Cover
    ========================================================================== */
 
 .landing-body {
@@ -78,7 +78,7 @@ body.gatefold-revealing .cover-lang-float {
   pointer-events: none;
 }
 
-/* Floating Language Switcher in Top-Right on Closed Cover */
+/* Floating Language Switcher on Closed Cover */
 .cover-lang-float {
   position: fixed;
   top: 12px;
@@ -90,8 +90,8 @@ body.gatefold-revealing .cover-lang-float {
 }
 
 .cover-lang-float .lang-switcher {
-  background: rgba(255, 248, 234, 0.94);
-  box-shadow: 0 6px 18px rgba(32, 0, 8, 0.32);
+  background: rgba(255, 248, 234, 0.95);
+  box-shadow: 0 6px 18px rgba(32, 0, 8, 0.35);
 }
 
 /* ==========================================================================
@@ -249,7 +249,7 @@ body.gatefold-revealing .cover-lang-float {
 }
 
 /* ==========================================================================
-   STAGE 1 & 2: Deep Burgundy Damask + Pointed Khmer Arch Double-Door Cover
+   STAGE 1 & 2: Deep Burgundy Patterned Backdrop + Textured Cream Card
    ========================================================================== */
 .gatefold-overlay {
   position: fixed;
@@ -268,15 +268,15 @@ body.gatefold-revealing .cover-lang-float {
   pointer-events: none;
 }
 
-/* Left & Right Split Doors (Burgundy Damask fading into bottom ivory + Half Arch) */
+/* Left & Right Split Doors (Dark Burgundy Damask Outer Frame + Half Cream Card) */
 .gatefold-door {
   position: absolute;
   top: 0;
   bottom: 0;
   width: 50.1%;
-  background-color: #6E0018;
+  background-color: #4D0010;
   background-image:
-    linear-gradient(180deg, rgba(64, 0, 12, 0.25) 0%, rgba(105, 0, 22, 0.15) 66%, rgba(255, 248, 234, 0.92) 96%, #FFF8EA 100%),
+    radial-gradient(circle at 50% 50%, rgba(110, 0, 24, 0.15) 0%, rgba(40, 0, 8, 0.58) 100%),
     url('../assets/images/burgundy-damask-bg.jpg');
   background-size: cover, 420px auto;
   background-repeat: no-repeat, repeat;
@@ -289,54 +289,91 @@ body.gatefold-revealing .cover-lang-float {
   overflow: hidden;
 }
 
-.gatefold-door--left {
-  left: 0;
-}
+.gatefold-door--left { left: 0; }
+.gatefold-door--right { right: 0; }
 
-.gatefold-door--right {
-  right: 0;
-}
-
-/* Pointed Khmer Ogee Arch Panel inside each door half (meets cleanly at x=50%) */
-.arch-door-svg {
+/* Textured Off-White/Cream Vertical Card Panel inside each door half */
+.card-door-panel {
   position: absolute;
   top: 50%;
-  width: min(415px, 91vw);
-  height: min(790px, 94dvh);
-  pointer-events: none;
-  filter: drop-shadow(0 18px 40px rgba(32, 0, 8, 0.45));
+  width: min(410px, 90vw);
+  height: min(792px, 93dvh);
+  background:
+    radial-gradient(circle at 50% 35%, #FFFDF9 0%, #FAF4E8 62%, #F3E9D7 100%);
+  box-shadow: 0 24px 64px rgba(24, 0, 5, 0.6);
+  overflow: hidden;
 }
 
-.gatefold-door--left .arch-door-svg {
+/* Subtle cotton paper texture grain */
+.card-door-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(140, 104, 43, 0.08) 1px, transparent 0);
+  background-size: 14px 14px;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.gatefold-door--left .card-door-panel {
   right: 0;
   transform: translate(50%, -50%);
 }
 
-.gatefold-door--right .arch-door-svg {
+.gatefold-door--right .card-door-panel {
   left: 0;
   transform: translate(-50%, -50%);
 }
 
-/* Botanical Magnolia & Olive Corner Sprays attached to the opening doors */
-.arch-floral {
+/* Burgundy + Gold Traditional Cambodian Arched Border SVG inside the Cream Card */
+.card-arch-border-svg {
   position: absolute;
-  bottom: max(6px, calc(50% - min(395px, 47dvh) - 6px));
-  width: clamp(118px, 32vw, 175px);
+  inset: 10px;
+  width: calc(100% - 20px);
+  height: calc(100% - 20px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Top-Left & Top-Right Cascading Golden Rumduol Flowers */
+.rumduol-top {
+  position: absolute;
+  top: 10px;
+  width: clamp(112px, 28vw, 152px);
   height: auto;
   pointer-events: none;
   z-index: 4;
-  transition: opacity 0.4s ease 0.1s;
 }
 
-.arch-floral--left {
-  right: calc(min(207px, 45.5vw) - clamp(104px, 28vw, 152px));
-}
-
-.arch-floral--right {
-  left: calc(min(207px, 45.5vw) - clamp(104px, 28vw, 152px));
+.rumduol-top--left {
+  left: 6px;
   transform: scaleX(-1);
 }
 
+.rumduol-top--right {
+  right: 6px;
+}
+
+/* Bottom-Left & Bottom-Right Golden Kbach + Rumduol Corner Scrollwork */
+.kbach-bottom {
+  position: absolute;
+  bottom: 8px;
+  width: clamp(128px, 34vw, 178px);
+  height: auto;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.kbach-bottom--left {
+  left: 8px;
+}
+
+.kbach-bottom--right {
+  right: 8px;
+  transform: scaleX(-1);
+}
+
+/* Door Opening Motion */
 .gatefold-seam-glow {
   position: absolute;
   top: 0;
@@ -366,18 +403,18 @@ body.gatefold-revealing .cover-lang-float {
 }
 
 /* ==========================================================================
-   Centerpiece Content Inside the Khmer Arch
+   Centerpiece Content Inside the Card
    ========================================================================== */
 .arch-centerpiece {
   position: relative;
   z-index: 8;
-  width: min(415px, 91vw);
-  height: min(790px, 94dvh);
+  width: min(410px, 90vw);
+  height: min(792px, 93dvh);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: clamp(2rem, 5.2dvh, 3.1rem) 1.5rem clamp(1.75rem, 4.2dvh, 2.7rem);
+  padding: clamp(2.3rem, 5.6dvh, 3.4rem) 1.5rem clamp(2.1rem, 4.8dvh, 3rem);
   text-align: center;
   pointer-events: none;
 }
@@ -392,29 +429,29 @@ body.gatefold-revealing .cover-lang-float {
 }
 
 .arch-top-angkor {
-  width: clamp(135px, 38vw, 185px);
-  margin-bottom: clamp(0.25rem, 1.2dvh, 0.7rem);
+  width: clamp(132px, 38vw, 175px);
+  margin-bottom: clamp(0.15rem, 1dvh, 0.55rem);
 }
 
 .arch-top-angkor img {
   width: 100%;
-  max-height: clamp(58px, 9.5dvh, 84px);
+  max-height: clamp(54px, 8.8dvh, 76px);
   object-fit: contain;
 }
 
 .arch-sk-monogram {
   font-family: var(--font-script);
-  font-size: clamp(3.6rem, 11vw, 5.15rem);
-  line-height: 0.9;
-  color: var(--burgundy);
+  font-size: clamp(3.6rem, 11vw, 5.1rem);
+  line-height: 0.88;
+  color: #760019;
   margin-bottom: 0.25rem;
 }
 
 .arch-names-sub {
   font-family: var(--font-en-display);
-  font-size: clamp(0.66rem, 2.5vw, 0.84rem);
+  font-size: clamp(0.64rem, 2.4vw, 0.8rem);
   letter-spacing: 0.14em;
-  color: var(--gold-dark);
+  color: #9A7434;
   font-weight: 600;
   text-transform: uppercase;
 }
@@ -424,73 +461,68 @@ body.gatefold-revealing .cover-lang-float {
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  width: min(220px, 66%);
-  margin-top: clamp(0.35rem, 1.2dvh, 0.65rem);
+  width: min(210px, 64%);
+  margin-top: clamp(0.3rem, 1dvh, 0.55rem);
 }
 
 .arch-divider span {
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(178, 139, 70, 0.78), transparent);
+  background: linear-gradient(90deg, transparent, rgba(178, 139, 70, 0.8), transparent);
 }
 
 .gatefold-overlay.is-opening .arch-top-group,
-.gatefold-overlay.is-opening .arch-bottom-group {
+.gatefold-overlay.is-opening .arch-bottom-group,
+.gatefold-overlay.is-opening .rumduol-left-accent {
   opacity: 0;
   transform: translate3d(0, 6px, 0) scale(0.97);
 }
 
 /* ==========================================================================
-   Horizontal Pleated Burgundy Ribbon, Gold Laurel Leaves & Red Wax Seal
+   Horizontal Pleated Burgundy Ribbon, Gold Leaves & Red Angkor Wax Seal
    ========================================================================== */
 .ribbon-assembly {
   position: relative;
-  width: 100vw;
-  height: clamp(106px, 16dvh, 136px);
+  width: min(410px, 90vw);
+  height: clamp(98px, 14.5dvh, 126px);
   display: flex;
   align-items: center;
   justify-content: center;
   pointer-events: auto;
+  overflow: visible;
 }
 
 .ribbon-arm {
   position: absolute;
   top: 50%;
-  height: clamp(46px, 7.2dvh, 62px);
-  width: 52vw;
+  height: clamp(44px, 6.8dvh, 58px);
+  width: 50.5%;
   transform: translate3d(0, -50%, 0);
   background: linear-gradient(
     180deg,
     #45000C 0%,
     #8C0B2A 18%,
-    #720019 42%,
-    #8E0E2D 54%,
-    #600014 78%,
+    #700018 44%,
+    #8E0E2D 56%,
+    #5E0013 80%,
     #3D000A 100%
   );
-  border-block: 1px solid rgba(243, 226, 186, 0.42);
+  border-block: 1px solid rgba(243, 226, 186, 0.35);
   box-shadow:
-    0 12px 24px rgba(48, 0, 10, 0.34),
-    inset 0 2px 6px rgba(255, 200, 215, 0.18);
+    0 10px 22px rgba(48, 0, 10, 0.34),
+    inset 0 2px 5px rgba(255, 200, 215, 0.16);
   transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.06s,
-              opacity 0.6s ease 0.24s;
+              opacity 0.55s ease 0.22s;
   will-change: transform, opacity;
   backface-visibility: hidden;
 }
 
-.ribbon-arm--left {
-  left: 0;
-  transform-origin: left center;
-}
-
-.ribbon-arm--right {
-  right: 0;
-  transform-origin: right center;
-}
+.ribbon-arm--left { left: 0; transform-origin: left center; }
+.ribbon-arm--right { right: 0; transform-origin: right center; }
 
 .seal-laurel-wrap {
   position: relative;
-  width: clamp(200px, 54vw, 250px);
+  width: clamp(195px, 52vw, 240px);
   height: 100%;
   display: flex;
   align-items: center;
@@ -498,15 +530,14 @@ body.gatefold-revealing .cover-lang-float {
   z-index: 4;
 }
 
-/* Symmetrical Golden Botanical Leaves flanking the Red Wax Seal */
 .gold-leaves {
   position: absolute;
   top: 50%;
-  width: clamp(58px, 15vw, 76px);
+  width: clamp(56px, 14vw, 72px);
   height: auto;
   pointer-events: none;
   z-index: 2;
-  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.06s, opacity 0.55s ease 0.2s;
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.06s, opacity 0.5s ease 0.18s;
   will-change: transform, opacity;
 }
 
@@ -521,12 +552,12 @@ body.gatefold-revealing .cover-lang-float {
 }
 
 .gatefold-overlay.is-opening .ribbon-arm--left {
-  transform: translate3d(-112%, -50%, 0);
+  transform: translate3d(-115%, -50%, 0);
   opacity: 0;
 }
 
 .gatefold-overlay.is-opening .ribbon-arm--right {
-  transform: translate3d(112%, -50%, 0);
+  transform: translate3d(115%, -50%, 0);
   opacity: 0;
 }
 
@@ -540,12 +571,11 @@ body.gatefold-revealing .cover-lang-float {
   opacity: 0;
 }
 
-/* Glossy Deep Burgundy-Red Angkor Wat Wax Seal */
 .angkor-wax-seal {
   position: relative;
   z-index: 10;
-  width: clamp(92px, 23vw, 118px);
-  height: clamp(92px, 23vw, 118px);
+  width: clamp(88px, 22vw, 114px);
+  height: clamp(88px, 22vw, 114px);
   padding: 0;
   border: none;
   background: transparent;
@@ -574,14 +604,27 @@ body.gatefold-revealing .cover-lang-float {
   pointer-events: none;
 }
 
+/* Single Prominent Golden-Yellow Rumduol Flower on Left Below Ribbon */
+.rumduol-left-accent {
+  position: absolute;
+  left: -10px;
+  top: 52%;
+  width: clamp(92px, 23vw, 128px);
+  height: auto;
+  z-index: 9;
+  pointer-events: none;
+  transform: rotate(12deg);
+  transition: opacity 0.38s ease, transform 0.52s ease;
+}
+
 /* ==========================================================================
-   Lower Half of Arch: Angkor Reflection Watercolor + Burgundy Pill CTA
+   Lower Half of Card: Angkor Reflection Watercolor + Burgundy Pill CTA
    ========================================================================== */
 .arch-bottom-group {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(0.45rem, 1.5dvh, 0.85rem);
+  gap: clamp(0.4rem, 1.4dvh, 0.8rem);
   width: 100%;
   pointer-events: auto;
   will-change: transform, opacity;
@@ -589,27 +632,31 @@ body.gatefold-revealing .cover-lang-float {
 }
 
 .arch-angkor-reflection {
-  width: 96%;
+  width: 90%;
   margin-inline: auto;
+  padding-left: 10px;
 }
 
 .arch-angkor-reflection img {
   width: 100%;
-  max-height: clamp(135px, 23dvh, 210px);
+  max-height: clamp(128px, 21dvh, 195px);
   object-fit: contain;
-  opacity: 0.9;
+  opacity: 0.92;
 }
 
 .btn-gatefold-enter {
-  min-width: min(260px, 76%);
+  min-width: min(248px, 74%);
   min-height: 44px;
-  padding: 0.68rem 1.6rem;
-  font-size: clamp(0.84rem, 2.8vw, 0.94rem);
+  padding: 0.65rem 1.5rem;
+  font-size: clamp(0.84rem, 2.7vw, 0.94rem);
   border-width: 1.5px;
+  background: linear-gradient(145deg, #8E0B2A 0%, #75001A 55%, #580012 100%);
+  color: #FFFDF8;
+  border-color: #D6B477;
   box-shadow:
-    0 10px 24px rgba(92, 0, 18, 0.34),
-    0 0 0 2px rgba(255, 248, 234, 0.8),
-    0 0 0 3.5px rgba(214, 180, 119, 0.82);
+    0 10px 24px rgba(84, 0, 16, 0.32),
+    0 0 0 2px rgba(250, 244, 232, 0.9),
+    0 0 0 3.5px rgba(207, 169, 100, 0.78);
 }
 
 /* Keyframes */
@@ -630,6 +677,12 @@ body.gatefold-revealing .cover-lang-float {
 }
 
 @media (max-width: 768px) {
+  .cover-lang-float {
+    top: 6px;
+    right: 8px;
+    transform: scale(0.84);
+    transform-origin: top right;
+  }
   .revealed-canvas .intro-couple-names__primary {
     font-size: clamp(1.24rem, 5.2vw, 1.75rem);
   }
