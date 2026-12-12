@@ -1,0 +1,744 @@
+/* ==========================================================================
+   Sivlin & Kim Heng – Luxury Traditional Cambodian Wedding Invitation
+   Core Design System, Color Palette, Typography & Shared Components
+   ========================================================================== */
+
+:root {
+  /* Core Palette */
+  --burgundy: #800020;
+  --dark-wine: #650014;
+  --deepest-wine: #42000C;
+  --champagne-gold: #D6B477;
+  --gold-light: #F3E2BA;
+  --gold-muted: #B6904D;
+  --gold-dark: #8C682B;
+  --ivory: #FFF8EA;
+  --warm-cream: #F5EBDD;
+  --soft-beige: #E8D8C1;
+  --ink-dark: #2C1216;
+  --ink-muted: #66494E;
+
+  /* Gradients */
+  --grad-gold: linear-gradient(135deg, #F6E6C0 0%, #D6B477 48%, #B28B46 100%);
+  --grad-burgundy: linear-gradient(145deg, #91082A 0%, #800020 45%, #5C0012 100%);
+  --grad-silk: linear-gradient(160deg, #FFF8EA 0%, #F5EBDD 55%, #E8D8C1 100%);
+
+  /* Typography */
+  --font-kh-display: 'Moul', 'Noto Serif Khmer', serif;
+  --font-kh-body: 'Kantumruy Pro', 'Noto Serif Khmer', sans-serif;
+  --font-en-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  --font-en-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Great Vibes', 'Cormorant Garamond', cursive;
+
+  /* Elevation & Borders */
+  --shadow-soft: 0 12px 36px rgba(66, 0, 12, 0.08);
+  --shadow-luxury: 0 24px 60px rgba(66, 0, 12, 0.16), 0 4px 16px rgba(214, 180, 119, 0.22);
+  --shadow-gold: 0 8px 26px rgba(214, 180, 119, 0.32);
+  --border-gold: 1px solid rgba(214, 180, 119, 0.45);
+  --border-gold-strong: 1.5px solid rgba(214, 180, 119, 0.85);
+
+  /* Radii & Spacing */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --container-max: 1180px;
+
+  /* Transitions */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-base: 0.38s var(--ease-luxury);
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 78px;
+  font-size: 16px;
+  max-width: 100%;
+  overflow-x: clip;
+  background-color: var(--ivory);
+  color: var(--ink-dark);
+}
+
+body {
+  font-family: var(--font-kh-body);
+  background-color: var(--ivory);
+  color: var(--ink-dark);
+  line-height: 1.75;
+  max-width: 100%;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body.lang-en {
+  font-family: var(--font-en-serif);
+  line-height: 1.65;
+}
+
+/* Preserve clean Khmer diacritic spacing */
+[lang="kh"],
+.kh-text,
+body.lang-kh {
+  letter-spacing: 0 !important;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* ==========================================================================
+   Luxury Khmer Typography Classes
+   ========================================================================== */
+.title-kh {
+  font-family: var(--font-kh-display);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--burgundy);
+}
+
+.title-en {
+  font-family: var(--font-en-display);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.script-monogram {
+  font-family: var(--font-script);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.gold-shimmer-text {
+  background: linear-gradient(120deg, #B58A3D 0%, #EEDBA9 38%, #D6B477 62%, #9B712C 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ==========================================================================
+   Header & Navigation Bar
+   ========================================================================== */
+.site-header {
+  position: relative;
+  z-index: 60;
+  width: 100%;
+  padding: 0.9rem 0;
+  transition: background-color 0.35s ease, box-shadow 0.35s ease, backdrop-filter 0.35s ease;
+}
+
+.site-header--sticky {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 248, 234, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(214, 180, 119, 0.32);
+}
+
+.site-header--sticky.is-scrolled {
+  background: rgba(255, 248, 234, 0.96);
+  box-shadow: 0 8px 28px rgba(66, 0, 12, 0.08);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* S & K Monogram Brand */
+.brand-monogram {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  cursor: pointer;
+}
+
+.monogram-seal {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--grad-burgundy);
+  border: 1.5px solid var(--champagne-gold);
+  box-shadow: 0 4px 14px rgba(128, 0, 32, 0.25), inset 0 0 0 2px rgba(246, 230, 192, 0.28);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: transform var(--transition-base);
+}
+
+.brand-monogram:hover .monogram-seal {
+  transform: scale(1.06) rotate(-3deg);
+}
+
+.monogram-seal span {
+  font-family: var(--font-en-serif);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 0.98rem;
+  letter-spacing: 0.02em;
+  color: var(--gold-light);
+  line-height: 1;
+}
+
+.monogram-label {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.monogram-label__couple {
+  font-family: var(--font-en-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--burgundy);
+  text-transform: uppercase;
+}
+
+.monogram-label__sub {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+/* Desktop Nav Links */
+.header-nav {
+  display: none;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.header-nav a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--ink-dark);
+  position: relative;
+  padding: 0.35rem 0;
+  transition: color 0.25s ease;
+}
+
+.header-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1.5px;
+  background: var(--grad-gold);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s var(--ease-luxury);
+}
+
+.header-nav a:hover,
+.header-nav a.is-active {
+  color: var(--burgundy);
+}
+
+.header-nav a:hover::after,
+.header-nav a.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Header Controls: Language Switcher + Music + Hamburger */
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 248, 234, 0.85);
+  border: 1px solid rgba(214, 180, 119, 0.65);
+  border-radius: var(--radius-pill);
+  padding: 3px;
+  box-shadow: 0 2px 10px rgba(66, 0, 12, 0.06);
+}
+
+.lang-btn {
+  border: none;
+  background: transparent;
+  padding: 0.32rem 0.72rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-en-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  min-height: 32px;
+}
+
+.lang-btn.is-active {
+  background: var(--grad-burgundy);
+  color: var(--gold-light);
+  box-shadow: 0 2px 8px rgba(128, 0, 32, 0.28);
+}
+
+.icon-control-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(214, 180, 119, 0.65);
+  background: rgba(255, 248, 234, 0.9);
+  color: var(--burgundy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  position: relative;
+}
+
+.icon-control-btn:hover {
+  background: var(--burgundy);
+  color: var(--gold-light);
+  border-color: var(--champagne-gold);
+  box-shadow: var(--shadow-gold);
+}
+
+.music-btn.is-playing {
+  background: var(--grad-burgundy);
+  color: var(--gold-light);
+  border-color: var(--champagne-gold);
+}
+
+.music-btn.is-playing::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(214, 180, 119, 0.6);
+  animation: pulseRing 2s ease-out infinite;
+}
+
+/* Minimalist Hamburger */
+.hamburger-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(214, 180, 119, 0.65);
+  background: rgba(255, 248, 234, 0.92);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4.5px;
+  cursor: pointer;
+  transition: all 0.28s ease;
+}
+
+.hamburger-btn span {
+  display: block;
+  width: 18px;
+  height: 1.75px;
+  background: var(--burgundy);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.hamburger-btn span:nth-child(2) {
+  width: 13px;
+  margin-left: 5px;
+}
+
+.hamburger-btn:hover {
+  border-color: var(--burgundy);
+  background: var(--warm-cream);
+}
+
+/* Slide-out Navigation Drawer */
+.nav-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(44, 18, 22, 0.56);
+  backdrop-filter: blur(4px);
+  z-index: 90;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.nav-drawer-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.nav-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(340px, 86vw);
+  height: 100dvh;
+  background: linear-gradient(175deg, #FFF8EA 0%, #F5EBDD 65%, #E8D8C1 100%);
+  border-left: 2px solid rgba(214, 180, 119, 0.65);
+  box-shadow: -16px 0 48px rgba(44, 18, 22, 0.25);
+  z-index: 100;
+  padding: 1.75rem 1.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform: translateX(100%);
+  transition: transform 0.42s var(--ease-luxury);
+}
+
+.nav-drawer.is-open {
+  transform: translateX(0);
+}
+
+.nav-drawer__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid rgba(214, 180, 119, 0.45);
+}
+
+.nav-drawer__close {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(128, 0, 32, 0.25);
+  background: rgba(255, 248, 234, 0.9);
+  color: var(--burgundy);
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.nav-drawer__links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-block: 1.5rem;
+  overflow-y: auto;
+}
+
+.nav-drawer__links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.78rem 1rem;
+  border-radius: var(--radius-sm);
+  color: var(--ink-dark);
+  font-weight: 500;
+  border: 1px solid transparent;
+  transition: all 0.25s ease;
+}
+
+.nav-drawer__links a:hover {
+  background: rgba(128, 0, 32, 0.06);
+  border-color: rgba(214, 180, 119, 0.5);
+  color: var(--burgundy);
+  transform: translateX(4px);
+}
+
+.nav-drawer__footer {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(214, 180, 119, 0.4);
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Luxury Buttons & Ornamental Dividers
+   ========================================================================== */
+.btn-luxury {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 50px;
+  padding: 0.9rem 2rem;
+  border-radius: var(--radius-pill);
+  background: var(--grad-burgundy);
+  color: var(--gold-light);
+  border: 1.5px solid var(--champagne-gold);
+  box-shadow: 0 12px 28px rgba(101, 0, 20, 0.34), inset 0 0 0 2px rgba(246, 230, 192, 0.22);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.btn-luxury::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 248, 234, 0.22) 50%, transparent 80%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+}
+
+.btn-luxury:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px rgba(101, 0, 20, 0.42), 0 0 18px rgba(214, 180, 119, 0.35);
+  border-color: var(--gold-light);
+}
+
+.btn-luxury:hover::before {
+  transform: translateX(120%);
+}
+
+.btn-luxury:active {
+  transform: translateY(0);
+}
+
+.btn-luxury--outline {
+  background: rgba(255, 248, 234, 0.9);
+  color: var(--burgundy);
+  border: 1.5px solid var(--champagne-gold);
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-luxury--outline:hover {
+  background: var(--burgundy);
+  color: var(--gold-light);
+}
+
+/* Khmer Ornamental Section Divider */
+.khmer-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  margin: 1rem auto 1.6rem;
+  max-width: 340px;
+}
+
+.khmer-divider__line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(214, 180, 119, 0.85), transparent);
+}
+
+.khmer-divider__motif {
+  width: 36px;
+  height: 22px;
+  color: var(--champagne-gold);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Floating Petals Canvas / Overlay
+   ========================================================================== */
+.petals-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  top: -40px;
+  width: 14px;
+  height: 18px;
+  border-radius: 75% 15% 75% 25%;
+  opacity: 0.45;
+  animation: petalFall linear infinite;
+  will-change: transform, opacity;
+}
+
+.petal--rose {
+  background: radial-gradient(circle at 30% 30%, #B31B3E, #7A001E);
+}
+
+.petal--lotus {
+  background: radial-gradient(circle at 30% 30%, #FFF8EA, #F2D7DC);
+  border: 0.5px solid rgba(214, 180, 119, 0.4);
+}
+
+.petal--gold {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #F6E6C0, #D6B477);
+}
+
+/* ==========================================================================
+   Section Reveal Animations (Progressive: never hides content if JS is blocked)
+   ========================================================================== */
+html.js-reveal-ready .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s var(--ease-luxury), transform 0.8s var(--ease-luxury);
+}
+
+html.js-reveal-ready .reveal.is-visible,
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Shared Footer
+   ========================================================================== */
+.site-footer {
+  background: linear-gradient(180deg, var(--dark-wine) 0%, var(--deepest-wine) 100%);
+  color: var(--warm-cream);
+  padding: 3.5rem 1.25rem 2.25rem;
+  border-top: 2px solid rgba(214, 180, 119, 0.55);
+  text-align: center;
+  position: relative;
+}
+
+.site-footer__monogram {
+  font-family: var(--font-script);
+  font-size: 2.75rem;
+  color: var(--champagne-gold);
+  margin-bottom: 0.35rem;
+}
+
+.site-footer__names {
+  font-family: var(--font-en-display);
+  letter-spacing: 0.18em;
+  font-size: 1rem;
+  color: var(--ivory);
+  margin-bottom: 0.85rem;
+}
+
+.site-footer__note {
+  max-width: 560px;
+  margin: 0 auto 1.25rem;
+  color: rgba(255, 248, 234, 0.82);
+  font-size: 0.94rem;
+}
+
+.site-footer__copy {
+  font-size: 0.8rem;
+  color: rgba(214, 180, 119, 0.78);
+}
+
+/* ==========================================================================
+   Keyframes
+   ========================================================================== */
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(var(--drift, 60px), 110vh, 0) rotate(var(--spin, 320deg));
+    opacity: 0;
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes arrowSlide {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion Accessibility
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .petals-layer {
+    display: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (min-width: 1120px) {
+  .header-nav {
+    display: flex;
+  }
+}

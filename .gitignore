@@ -1,0 +1,7 @@
+# Exclude raw unoptimized DSLR originals (website uses fast web-optimized copies in assets/images/photos/)
+image/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
