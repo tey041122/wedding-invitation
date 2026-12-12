@@ -348,8 +348,14 @@ a {
 
 .music-btn.is-playing {
   background: var(--grad-burgundy);
-  color: var(--gold-light);
+  color: #FFF8EA;
   border-color: var(--champagne-gold);
+}
+
+.icon-control-btn svg {
+  display: block;
+  stroke: currentColor;
+  flex-shrink: 0;
 }
 
 .music-btn.is-playing::after {

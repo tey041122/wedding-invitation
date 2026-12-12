@@ -31,9 +31,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Moul&family=Noto+Serif+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
 
   <!-- Stylesheets (versioned to prevent stale GitHub Pages / browser cache) -->
-  <link rel="stylesheet" href="css/style.css?v=20261213a">
-  <link rel="stylesheet" href="css/landing.css?v=20261213a">
-  <link rel="stylesheet" href="css/responsive.css?v=20261213a">
+  <link rel="stylesheet" href="css/style.css?v=20261213b">
+  <link rel="stylesheet" href="css/landing.css?v=20261213b">
+  <link rel="stylesheet" href="css/responsive.css?v=20261213b">
 </head>
 <body class="landing-body lang-kh gatefold-locked">
   <!-- Champagne Silk & Angkor Wat Background -->
@@ -263,57 +263,50 @@
   </section>
 
   <!-- ======================================================================
-       STAGE 3: REVEALED LUXURY OVERVIEW (Visible Immediately Once Ribbon Opens)
+       STAGE 3: REVEALED LUXURY OVERVIEW (Couple Portrait, Schedule & Venue)
        ====================================================================== -->
   <main class="landing-revealed-stage" id="revealed-stage">
     <div class="container">
       <div class="revealed-canvas">
-        <!-- Flanking Golden Naga & Ceremonial Pedestal -->
-        <svg class="revealed-naga" viewBox="0 0 120 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="nagaGoldRevealed" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#F7E6BC"/>
-              <stop offset="50%" stop-color="#D6B477"/>
-              <stop offset="100%" stop-color="#8C6627"/>
-            </linearGradient>
-          </defs>
-          <path d="M88 242 C55 220, 38 190, 44 150 C50 112, 74 92, 62 56 C54 32, 34 22, 18 32" stroke="url(#nagaGoldRevealed)" stroke-width="7" stroke-linecap="round"/>
-          <path d="M18 32 C10 18, 26 8, 36 18 C42 6, 58 8, 56 22 C68 18, 76 32, 64 42" fill="url(#nagaGoldRevealed)" opacity="0.9"/>
-          <path d="M24 44 C38 40, 46 52, 34 62 C22 58, 18 50, 24 44 Z" fill="#800020" stroke="url(#nagaGoldRevealed)" stroke-width="1.6"/>
-          <circle cx="48" cy="148" r="7" fill="#800020" stroke="url(#nagaGoldRevealed)" stroke-width="2"/>
-        </svg>
-
-        <div class="revealed-ceremony-medallion" aria-hidden="true">
-          <img src="assets/images/khmer-ceremony-gold.jpg" alt="">
-        </div>
-
-        <p class="intro-khmer-heading" style="font-size: clamp(1.35rem, 3vw, 2rem); margin-bottom: 0.3rem;" data-i18n="landingHeading">
+        <p class="intro-khmer-heading" style="font-size: clamp(1.3rem, 3.2vw, 1.95rem); margin-bottom: 0.2rem;" data-i18n="landingHeading">
           សិរីមង្គល&#8203;អាពាហ៍ពិពាហ៍
         </p>
-        <p class="intro-subtitle" style="margin-bottom: 0.65rem;">THE WEDDING OF</p>
+        <p class="intro-subtitle" style="margin-bottom: 0.9rem;">THE WEDDING OF</p>
 
-        <h1 class="intro-couple-names__primary" style="margin-bottom: 0.35rem;">
+        <!-- Featured Arched Couple Portrait framed with Golden Rumduol -->
+        <div class="revealed-portrait-wrap">
+          <div class="revealed-portrait-arch">
+            <img src="assets/images/photos/img_6283.jpg" alt="Hoeng Kimheng and Khom Seavlin in traditional Khmer golden silk at Angkor Wat">
+          </div>
+          <img class="revealed-portrait-flower revealed-portrait-flower--left" src="assets/images/rumduol-single.png" alt="" aria-hidden="true">
+          <img class="revealed-portrait-flower revealed-portrait-flower--right" src="assets/images/rumduol-single.png" alt="" aria-hidden="true">
+        </div>
+
+        <h1 class="intro-couple-names__primary" style="margin-bottom: 0.25rem;">
           <span data-i18n="brideName">ខុម សៀវលីន</span>
           <span class="intro-couple-names__amp">&amp;</span>
           <span data-i18n="groomName">ហ៊ឹង គឹមហេង</span>
         </h1>
-        <p class="intro-couple-names__secondary" style="margin-bottom: 0.5rem;">Khom Seavlin &amp; Hoeng Kimheng</p>
+        <p class="intro-couple-names__secondary" style="margin-bottom: 0.45rem;">Khom Seavlin &amp; Hoeng Kimheng</p>
 
         <div class="revealed-lotus-divider" aria-hidden="true">
           <span></span>
-          <svg width="34" height="20" viewBox="0 0 40 24" fill="none" style="color: var(--champagne-gold);">
+          <svg width="24" height="16" viewBox="0 0 40 24" fill="none" style="color: var(--champagne-gold);">
             <path d="M20 2 L25 12 L20 22 L15 12 Z" fill="currentColor"/>
           </svg>
           <span></span>
         </div>
 
-        <p style="font-weight: 700; color: var(--burgundy); font-size: 1.05rem;" data-wedding-date data-i18n="weddingDateValue">
+        <p class="revealed-date-lead" data-wedding-date data-i18n="weddingDateValue">
           ថ្ងៃអាទិត្យ ទី១៧ ខែមករា ឆ្នាំ២០២៧ • ម៉ោង ៥:០០ ល្ងាច
         </p>
 
-        <!-- Schedule & Venue Card matching Stage 3 Reference -->
+        <!-- Schedule & Venue Card with Kbach Corner Accents -->
         <div class="revealed-summary-card">
-          <div class="summary-kicker" data-i18n="summaryCardKicker">SCHEDULE &amp; VENUE</div>
+          <img class="summary-kbach summary-kbach--bl" src="assets/images/kbach-bottom-corner.png" alt="" aria-hidden="true">
+          <img class="summary-kbach summary-kbach--br" src="assets/images/kbach-bottom-corner.png" alt="" aria-hidden="true">
+
+          <div class="summary-kicker" data-i18n="summaryCardKicker">កម្មវិធី និងទីតាំង</div>
 
           <div class="summary-row">
             <div class="summary-row__label" data-i18n="summaryCeremonyLabel">MORNING CEREMONY</div>
@@ -335,16 +328,22 @@
         </div>
 
         <div class="revealed-actions">
-          <a href="invitation.html" class="btn-luxury" id="enter-invitation-btn">
+          <a href="invitation.html" class="btn-luxury revealed-btn-primary" id="enter-invitation-btn">
             <span data-i18n="openFullInviteBtn">ចូលទស្សនាធៀបការពេញលេញ</span>
             <span class="btn-entrance__arrow" aria-hidden="true">&rarr;</span>
           </a>
-          <a href="https://maps.app.goo.gl/DRu4ZxjGdJqMzjNZ9" target="_blank" rel="noopener noreferrer" class="btn-luxury btn-luxury--outline" data-i18n="viewMapShortBtn">
-            ទស្សនាផែនទី
-          </a>
-          <a href="invitation.html#rsvp" class="btn-luxury btn-luxury--outline" data-i18n="rsvpShortBtn">
-            RSVP
-          </a>
+          <div class="revealed-actions-row">
+            <a href="https://maps.app.goo.gl/DRu4ZxjGdJqMzjNZ9" target="_blank" rel="noopener noreferrer" class="btn-luxury btn-luxury--outline" data-i18n="viewMapShortBtn">
+              ទស្សនាផែនទី
+            </a>
+            <a href="invitation.html#rsvp" class="btn-luxury btn-luxury--outline" data-i18n="rsvpShortBtn">
+              RSVP
+            </a>
+          </div>
+        </div>
+
+        <div class="revealed-angkor-footer" aria-hidden="true">
+          <img src="assets/images/angkor-reflection.png" alt="">
         </div>
 
         <div>
@@ -357,13 +356,13 @@
   </main>
 
   <!-- Scripts (Classic order + cache version for file:// and GitHub Pages) -->
-  <script defer src="js/config.js?v=20261213a"></script>
-  <script defer src="js/language.js?v=20261213a"></script>
-  <script defer src="js/animation.js?v=20261213a"></script>
-  <script defer src="js/countdown.js?v=20261213a"></script>
-  <script defer src="js/gallery.js?v=20261213a"></script>
-  <script defer src="js/supabase.js?v=20261213a"></script>
-  <script defer src="js/rsvp.js?v=20261213a"></script>
-  <script defer src="js/main.js?v=20261213a"></script>
+  <script defer src="js/config.js?v=20261213b"></script>
+  <script defer src="js/language.js?v=20261213b"></script>
+  <script defer src="js/animation.js?v=20261213b"></script>
+  <script defer src="js/countdown.js?v=20261213b"></script>
+  <script defer src="js/gallery.js?v=20261213b"></script>
+  <script defer src="js/supabase.js?v=20261213b"></script>
+  <script defer src="js/rsvp.js?v=20261213b"></script>
+  <script defer src="js/main.js?v=20261213b"></script>
 </body>
 </html>

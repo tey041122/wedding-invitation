@@ -31,7 +31,7 @@
       entranceButton: 'បើកលិខិតអញ្ជើញ',
       entranceHint: 'សូមចុចដើម្បីទស្សនាលិខិតអញ្ជើញ និងបញ្ជាក់ការចូលរួម',
       gatefoldHint: 'សូមចុចលើត្រាមាស ឬប៊ូតុងដើម្បីបើកបូពណ៌ក្រហម',
-      summaryCardKicker: 'កម្មវិធី និងទីតាំង • SCHEDULE & VENUE',
+      summaryCardKicker: 'កម្មវិធី និងទីតាំង',
       summaryCeremonyLabel: 'MORNING CEREMONY',
       summaryCeremonyTitle: 'ពិធីសិរីមង្គលប្រពៃណីខ្មែរ',
       summaryCeremonyTime: 'ថ្ងៃទី ១៦–១៧ មករា ២០២៧ • ០៦:៣០ ព្រឹក',
