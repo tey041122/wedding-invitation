@@ -2,6 +2,14 @@
    Landing Page (index.html) – Refined Cambodian Rumduol & Kbach Card Cover
    ========================================================================== */
 
+@font-face {
+  font-family: 'AKbalthom Kbach';
+  src: url('../assets/fonts/akbalthomkbach.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 .landing-body {
   min-height: 100dvh;
   background-color: var(--ivory);
@@ -126,6 +134,10 @@ body.gatefold-revealing .cover-lang-float {
   margin-inline: auto;
   text-align: center;
   padding: 1.1rem 0.5rem 2.25rem;
+}
+
+body.lang-kh .intro-khmer-heading {
+  font-family: 'AKbalthom Kbach', var(--font-kh-display);
 }
 
 /* Featured Couple Arched Portrait + Rumduol Accents */

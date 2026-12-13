@@ -1361,10 +1361,10 @@ body.lang-en .location-name {
 
 .gallery-photo-aperture {
   position: absolute;
-  top: 12.5%;
-  left: 8.2%;
-  width: 83.6%;
-  height: 81.3%;
+  top: 13.2287%;
+  left: 8.631%;
+  width: 82.4405%;
+  height: 79.8206%;
   overflow: hidden;
   z-index: 1;
   -webkit-clip-path: url(#gallery-photo-aperture);
