@@ -351,9 +351,12 @@
     });
 
     document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
-      var isMatch = btn.getAttribute('data-lang-btn') === normalized;
-      btn.classList.toggle('is-active', isMatch);
-      btn.setAttribute('aria-pressed', String(isMatch));
+      var switchLabel = normalized === 'kh' ? 'Switch language to English' : 'Switch language to Khmer';
+      btn.setAttribute('data-lang-btn', normalized);
+      btn.textContent = normalized.toUpperCase();
+      btn.setAttribute('aria-label', switchLabel);
+      btn.setAttribute('title', switchLabel);
+      btn.classList.add('is-active');
     });
 
     global.dispatchEvent(new CustomEvent('wedding:langchange', { detail: { lang: normalized } }));
@@ -377,7 +380,8 @@
 
     document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        setLanguage(btn.getAttribute('data-lang-btn'));
+        var current = btn.getAttribute('data-lang-btn');
+        setLanguage(current === 'kh' ? 'en' : 'kh');
       });
     });
 

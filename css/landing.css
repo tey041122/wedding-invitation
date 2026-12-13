@@ -95,7 +95,11 @@ body.gatefold-revealing .cover-lang-float {
 }
 
 .cover-lang-float .lang-switcher {
-  background: rgba(255, 248, 234, 0.95);
+  background: transparent;
+  box-shadow: none;
+}
+
+.cover-lang-float .lang-btn {
   box-shadow: 0 6px 18px rgba(32, 0, 8, 0.35);
 }
 
@@ -135,6 +139,7 @@ body.gatefold-revealing .cover-lang-float {
   width: 100%;
   aspect-ratio: 4 / 4.85;
   border-radius: 999px 999px 22px 22px;
+  overflow: hidden;
   padding: 6px;
   background: linear-gradient(145deg, #F5E3B3 0%, #CFA65B 50%, #99712E 100%);
   box-shadow:
@@ -143,10 +148,11 @@ body.gatefold-revealing .cover-lang-float {
 }
 
 .revealed-portrait-arch img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 22%;
+  object-position: center center;
   border-radius: 999px 999px 17px 17px;
   border: 2.5px solid #FFF8EA;
 }

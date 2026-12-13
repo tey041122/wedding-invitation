@@ -12,7 +12,6 @@
     var items = Array.prototype.slice.call(grid.querySelectorAll('.gallery-item'));
     var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.filter-pill[data-filter]'));
     var lightboxImg = document.getElementById('lightbox-img');
-    var lightboxCaption = document.getElementById('lightbox-caption');
     var closeBtn = document.getElementById('lightbox-close');
     var prevBtn = document.getElementById('lightbox-prev');
     var nextBtn = document.getElementById('lightbox-next');
@@ -38,13 +37,11 @@
       currentIndex = (index + visibleItems.length) % visibleItems.length;
       var item = visibleItems[currentIndex];
       var img = item.querySelector('img');
-      var caption = item.querySelector('figcaption');
 
       if (img) {
         lightboxImg.src = img.src;
         lightboxImg.alt = img.alt || '';
       }
-      lightboxCaption.textContent = caption ? caption.textContent : '';
     };
 
     var openLightbox = function (item) {

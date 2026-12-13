@@ -25,8 +25,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Moul&family=Noto+Serif+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/style.css?v=20261213i">
-  <link rel="stylesheet" href="css/invitation.css?v=20261213r">
+  <link rel="stylesheet" href="css/style.css?v=20261213j">
+  <link rel="stylesheet" href="css/invitation.css?v=20261213aj">
   <link rel="stylesheet" href="css/responsive.css?v=20261213i">
 </head>
 <body class="invitation-body lang-kh">
@@ -60,8 +60,7 @@
 
       <div class="header-controls">
         <div class="lang-switcher" role="group" aria-label="Language switcher">
-          <button type="button" class="lang-btn is-active" data-lang-btn="kh" aria-pressed="true">KH</button>
-          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn is-active" data-lang-btn="kh" aria-label="Switch language to English" title="Switch language to English">KH</button>
         </div>
 
         <button type="button" class="icon-control-btn music-btn" id="music-toggle-btn" aria-label="Toggle wedding background music" title="Music">
@@ -558,48 +557,45 @@
           <button type="button" class="filter-pill is-active" data-filter="all" data-i18n="filterAll">ទាំងអស់</button>
           <button type="button" class="filter-pill" data-filter="traditional" data-i18n="filterTraditional">ឈុតប្រពៃណីខ្មែរ</button>
           <button type="button" class="filter-pill" data-filter="modern" data-i18n="filterModern">ឈុតអាពាហ៍ពិពាហ៍</button>
-          <button type="button" class="filter-pill" data-filter="details" data-i18n="filterDetails">គ្រឿងមង្គល</button>
         </div>
+
+        <svg class="gallery-clip-defs" aria-hidden="true" focusable="false">
+          <defs>
+            <clipPath id="gallery-photo-aperture" clipPathUnits="objectBoundingBox">
+              <path d="M.5 0 C.48 .008 .44 .025 .397 .039 C.36 .05 .31 .06 .272 .067 C.22 .08 .18 .1 .155 .122 C.13 .14 .11 .16 .094 .177 C.08 .195 .07 .22 .062 .232 C.04 .25 .025 .27 .005 .274 L.005 .991 L.995 .991 L.995 .274 C.975 .27 .96 .25 .938 .232 C.93 .22 .92 .195 .906 .177 C.89 .16 .87 .14 .845 .122 C.82 .1 .78 .08 .728 .067 C.69 .06 .64 .05 .603 .039 C.56 .025 .52 .008 .5 0 Z"/>
+            </clipPath>
+          </defs>
+        </svg>
 
         <div class="gallery-grid reveal" id="gallery-grid">
           <figure class="gallery-item" data-category="traditional" data-index="0" tabindex="0">
-            <img src="assets/images/photos/dsc3612.jpg" alt="Couple in emerald and champagne silk by Angkor sandstone pillars" loading="lazy">
-            <figcaption class="gallery-item__caption" data-i18n="galCap1">ឈុតហូលផាមួងបៃតង និងសូត្រប្រាក់នៅថែវប្រាសាទ</figcaption>
+            <span class="gallery-photo-aperture">
+              <img src="assets/images/photos/dsc3612.jpg" alt="Couple in emerald and champagne silk by Angkor sandstone pillars" loading="lazy">
+            </span>
           </figure>
 
           <figure class="gallery-item" data-category="traditional" data-index="1" tabindex="0">
-            <img src="assets/images/photos/img_6262.jpg" alt="Couple walking hand in hand along ancient Khmer temple causeway" loading="lazy">
-            <figcaption class="gallery-item__caption" data-i18n="galCap2">ដំណើរកាន់ដៃគ្នាលើស្ពានប្រាសាទបុរាណ</figcaption>
+            <span class="gallery-photo-aperture">
+              <img src="assets/images/photos/img_6262.jpg" alt="Couple walking hand in hand along ancient Khmer temple causeway" loading="lazy">
+            </span>
           </figure>
 
           <figure class="gallery-item gallery-item--center" data-category="modern" data-index="2" tabindex="0">
-            <img src="assets/images/photos/dsc_3670.jpg" alt="Couple in white gown and black tuxedo on sunlit Angkor lawn" loading="lazy">
-            <figcaption class="gallery-item__caption" data-i18n="galCap3">រ៉ូបកូនក្រមុំពណ៌ស និងឈុតអាវធំក្រោមម្លប់ឈើ</figcaption>
+            <span class="gallery-photo-aperture gallery-photo-aperture--zoom">
+              <img src="assets/images/photos/dsc_3670.jpg" alt="Couple in white gown and black tuxedo on sunlit Angkor lawn" loading="lazy">
+            </span>
           </figure>
 
           <figure class="gallery-item" data-category="modern" data-index="3" tabindex="0">
-            <img src="assets/images/photos/dsc3792.jpg" alt="Bride looking back lovingly at groom in Angkor forest park" loading="lazy">
-            <figcaption class="gallery-item__caption" data-i18n="galCap4">ភាពរ៉ូមែនទិកក្រោមពន្លឺថ្ងៃដ៏ស្រស់ស្អាត</figcaption>
+            <span class="gallery-photo-aperture">
+              <img src="assets/images/photos/dsc3792.jpg" alt="Bride looking back lovingly at groom in Angkor forest park" loading="lazy">
+            </span>
           </figure>
 
           <figure class="gallery-item" data-category="modern" data-index="4" tabindex="0">
-            <img src="assets/images/photos/img_6303.jpg" alt="Couple walking together in wedding gown and tuxedo" loading="lazy">
-            <figcaption class="gallery-item__caption" data-i18n="galCap5">សន្យាដើររួមផ្លូវជីវិតជាមួយគ្នាជារៀងរហូត</figcaption>
-          </figure>
-
-          <figure class="gallery-item gallery-item--center" data-category="traditional" data-index="5" tabindex="0">
-            <img src="assets/images/angkor-colonnade-gold.jpg" alt="Sunlit Angkor sandstone colonnade" loading="lazy">
-            <figcaption class="gallery-item__caption" data-i18n="galCap6">សម្រស់ស្ថាបត្យកម្មអង្គរពេលថ្ងៃលិច</figcaption>
-          </figure>
-
-          <figure class="gallery-item gallery-item--center" data-category="details" data-index="6" tabindex="0">
-            <img src="assets/images/khmer-ceremony-gold.jpg" alt="Traditional Cambodian golden ceremonial phan" loading="lazy">
-            <figcaption class="gallery-item__caption" data-i18n="galCap7">ជើងពានមាស និងគ្រឿងសក្ការៈប្រពៃណីខ្មែរ</figcaption>
-          </figure>
-
-          <figure class="gallery-item gallery-item--center" data-category="details" data-index="7" tabindex="0">
-            <img src="assets/images/wedding-rings-detail.jpg" alt="Gold wedding rings on Khmer lotus bowl" loading="lazy">
-            <figcaption class="gallery-item__caption" data-i18n="galCap8">ចិញ្ចៀនមង្គលមាសលើផ្កាឈូក</figcaption>
+            <span class="gallery-photo-aperture">
+              <img src="assets/images/photos/img_6303.jpg" alt="Couple walking together in wedding gown and tuxedo" loading="lazy">
+            </span>
           </figure>
         </div>
       </div>
@@ -854,7 +850,6 @@
     <button type="button" class="lightbox__btn lightbox__prev" id="lightbox-prev" aria-label="Previous image">&#10094;</button>
     <figure class="lightbox__figure">
       <img class="lightbox__img" id="lightbox-img" src="" alt="">
-      <figcaption class="lightbox__caption" id="lightbox-caption"></figcaption>
     </figure>
     <button type="button" class="lightbox__btn lightbox__next" id="lightbox-next" aria-label="Next image">&#10095;</button>
   </div>
@@ -864,10 +859,10 @@
 
   <!-- Scripts (Classic order + cache version for file:// and GitHub Pages) -->
   <script defer src="js/config.js?v=20261213e"></script>
-  <script defer src="js/language.js?v=20261213f"></script>
+  <script defer src="js/language.js?v=20261213g"></script>
   <script defer src="js/animation.js?v=20261213e"></script>
   <script defer src="js/countdown.js?v=20261213e"></script>
-  <script defer src="js/gallery.js?v=20261213e"></script>
+  <script defer src="js/gallery.js?v=20261213f"></script>
   <script defer src="js/supabase.js?v=20261213e"></script>
   <script defer src="js/rsvp.js?v=20261213e"></script>
   <script defer src="js/main.js?v=20261213h"></script>
