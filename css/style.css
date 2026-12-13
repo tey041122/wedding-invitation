@@ -3,6 +3,15 @@
    Core Design System, Color Palette, Typography & Shared Components
    ========================================================================== */
 
+@font-face {
+  font-family: 'AKbalthom Kbach';
+  src: url('../assets/fonts/akbalthomkbach.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+1780-17FF, U+19E0-19FF;
+}
+
 :root {
   /* Core Palette */
   --burgundy: #800020;
@@ -24,8 +33,9 @@
   --grad-silk: linear-gradient(160deg, #FFF8EA 0%, #F5EBDD 55%, #E8D8C1 100%);
 
   /* Typography */
-  --font-kh-display: 'Moul', 'Noto Serif Khmer', serif;
-  --font-kh-body: 'Kantumruy Pro', 'Noto Serif Khmer', sans-serif;
+  --font-kh-display: 'AKbalthom Kbach', 'Moul', 'Noto Serif Khmer', serif;
+  --font-kh-body: 'AKbalthom Kbach', 'Kantumruy Pro', 'Noto Serif Khmer', sans-serif;
+  --font-kh-names: 'AKbalthom Kbach', 'Noto Serif Khmer', serif;
   --font-en-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
   --font-en-serif: 'Cormorant Garamond', Georgia, serif;
   --font-script: 'Great Vibes', 'Cormorant Garamond', cursive;
@@ -482,6 +492,10 @@ a {
   font-weight: 500;
   border: 1px solid transparent;
   transition: all 0.25s ease;
+}
+
+body.lang-kh .nav-drawer [data-i18n] {
+  font-family: 'AKbalthom Kbach', var(--font-kh-body);
 }
 
 .nav-drawer__links a:hover {

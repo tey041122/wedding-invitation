@@ -222,11 +222,12 @@ body.lang-en .section-title {
 }
 
 .hero-intro__names-kh {
-  font-family: var(--font-kh-display);
+  font-family: var(--font-kh-names);
   font-size: clamp(1.72rem, 4.6vw, 3.05rem);
   color: var(--burgundy);
   line-height: 1.5;
   text-shadow: 0 2px 12px rgba(255, 248, 234, 0.85);
+  font-weight: 400;
 }
 
 body.lang-en .hero-intro__names-kh {
@@ -457,11 +458,12 @@ body.lang-kh .couple-cameo-role {
 }
 
 .couple-cameo-name {
-  font-family: var(--font-kh-display);
+  font-family: var(--font-kh-names);
   font-size: clamp(0.88rem, 3.2vw, 1.32rem);
   color: var(--burgundy);
   line-height: 1.48;
   margin-bottom: 0.12rem;
+  font-weight: 400;
 }
 
 body.lang-en .couple-cameo-name {
@@ -538,10 +540,11 @@ body.lang-en .couple-cameo-latin {
 }
 
 .couple-bio-box__title {
-  font-family: var(--font-kh-display);
+  font-family: var(--font-kh-names);
   font-size: 0.98rem;
   color: var(--burgundy);
   margin-bottom: 0.35rem;
+  font-weight: 400;
 }
 
 body.lang-en .couple-bio-box__title {
@@ -734,6 +737,16 @@ body.lang-en .couple-bio-box__title {
   color: var(--ink-muted);
   font-size: 0.9rem;
   line-height: 1.75;
+}
+
+body.lang-kh .countdown-status,
+body.lang-kh .hero-intro__actions [data-i18n],
+body.lang-kh #story .section-subtitle,
+body.lang-kh .couple-bio-box__text,
+body.lang-kh .story-timeline .timeline-item__tag,
+body.lang-kh .story-timeline .timeline-item__title,
+body.lang-kh .story-timeline .timeline-item__desc {
+  font-family: 'AKbalthom Kbach', var(--font-kh-body);
 }
 
 @media (max-width: 768px) {
