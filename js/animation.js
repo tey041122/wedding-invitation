@@ -211,6 +211,13 @@
     var ytVideoId = extractYouTubeId(cfg.youtubeVideoId);
     var isHttpOrigin = global.location.protocol === 'http:' || global.location.protocol === 'https:';
 
+    if (cfg.audioSrc) {
+      audioEl = new Audio(cfg.audioSrc);
+      audioEl.loop = true;
+      audioEl.volume = 0.45;
+      audioEl.preload = 'metadata';
+    }
+
     // Gentle 6/8 romantic wedding arpeggio fallback (G major / Em / C / D)
     var waltzFreqs = [
       392.0, 493.88, 587.33, 493.88, 392.0, 493.88,
@@ -436,14 +443,12 @@
         return;
       }
 
-      // Start music inside user gesture without blocking Frame 0 paint
-      global.setTimeout(function () {
-        if (typeof global.WeddingApp.Animation.startMusicOnGesture === 'function') {
-          global.WeddingApp.Animation.startMusicOnGesture();
-        }
-      }, 140);
+      // Trigger pre-warmed music directly inside the user gesture
+      if (typeof global.WeddingApp.Animation.startMusicOnGesture === 'function') {
+        global.WeddingApp.Animation.startMusicOnGesture();
+      }
 
-      // Keep body scroll locked until the 1.68s door choreography finishes (no layout jump!)
+      // Kick off hardware-composited opening sequence cleanly on next paint frame
       global.requestAnimationFrame(function () {
         document.body.classList.add('gatefold-revealing');
         gatefold.classList.add('is-opening');
@@ -452,7 +457,7 @@
       finishTimer = global.setTimeout(function () {
         gatefold.classList.add('is-finished');
         document.body.classList.remove('gatefold-locked');
-      }, 1680);
+      }, 1340);
     };
 
     var replayGatefold = function () {
