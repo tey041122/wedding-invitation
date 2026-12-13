@@ -90,8 +90,6 @@
       eventDateLabel: 'កាលបរិច្ឆេទ',
       eventTimeLabel: 'ម៉ោង',
       eventLocationLabel: 'ទីតាំង',
-      eventMapPending: 'ផែនទីនឹងបើកពេលកំណត់ទីតាំង',
-      eventMapOpen: 'បើកផែនទី Google Maps',
 
       locationTitle: 'ទីតាំងប្រារព្ធពិធី និងទំនាក់ទំនង',
       venueStatusBadge: 'ទីតាំងប្រារព្ធពិធី • Venue & Contacts',
@@ -240,8 +238,6 @@
       eventDateLabel: 'Date',
       eventTimeLabel: 'Time',
       eventLocationLabel: 'Location',
-      eventMapPending: 'Map link available once confirmed',
-      eventMapOpen: 'Open in Google Maps',
 
       locationTitle: 'Wedding Location & Contacts',
       venueStatusBadge: 'Venue & Host Contacts',

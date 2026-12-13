@@ -19,7 +19,6 @@
     var grid = document.getElementById('events-grid');
     if (!grid) return;
 
-    var cfg = global.WeddingApp.CONFIG;
     var Lang = global.WeddingApp.Language;
     var escapeHtml = global.WeddingApp.RSVP.escapeHtml;
     var lang = Lang.getCurrentLanguage();
@@ -51,12 +50,7 @@
             ? ev.location_kh || resolveLocalizedField(ev.location, 'kh')
             : resolveLocalizedField(ev.location, 'en');
         var desc = lang === 'kh' ? ev.description_kh : ev.description_en;
-        var mapUrl = ev.map_url || cfg.venue.googleMapsUrl;
         var badgeNumber = String(index + 1).padStart(2, '0');
-
-        var mapActionHtml = mapUrl
-          ? '<a href="' + escapeHtml(mapUrl) + '" target="_blank" rel="noopener noreferrer" class="btn-luxury btn-luxury--outline" style="width: auto; min-height: 38px; padding: 0.45rem 0.9rem; font-size: 0.82rem;">' + escapeHtml(Lang.t('eventMapOpen')) + '</a>'
-          : '<span style="display: inline-block; font-size: 0.84rem; color: var(--ink-muted); font-style: italic;">' + escapeHtml(Lang.t('eventMapPending')) + '</span>';
 
         return (
           dayHeading +
@@ -71,7 +65,6 @@
           '</ul>' +
           '<p class="event-card__desc">' + escapeHtml(desc) + '</p>' +
           '</div>' +
-          '<div class="event-card__action">' + mapActionHtml + '</div>' +
           '</article>'
         );
       })
