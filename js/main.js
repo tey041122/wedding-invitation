@@ -28,11 +28,24 @@
       return activeScheduleDay === 'all' || (ev.day_group || 'day2') === activeScheduleDay;
     });
 
+    var previousDayGroup = null;
     grid.innerHTML = filtered
       .map(function (ev, index) {
         var title = lang === 'kh' ? ev.event_name_kh : ev.event_name_en;
         var dateStr = resolveLocalizedField(ev.event_date, lang);
         var timeStr = resolveLocalizedField(ev.start_time, lang);
+        var dayGroup = ev.day_group || 'day2';
+        var dayTitle =
+          dayGroup === 'day1'
+            ? Lang.t('scheduleFilterDay1')
+            : dayGroup === 'day2'
+              ? Lang.t('scheduleFilterDay2')
+              : dateStr;
+        var dayHeading = '';
+        if (dayGroup !== previousDayGroup) {
+          dayHeading = '<h3 class="event-day-heading">' + escapeHtml(dayTitle) + '</h3>';
+          previousDayGroup = dayGroup;
+        }
         var locStr =
           lang === 'kh'
             ? ev.location_kh || resolveLocalizedField(ev.location, 'kh')
@@ -42,14 +55,15 @@
         var badgeNumber = String(index + 1).padStart(2, '0');
 
         var mapActionHtml = mapUrl
-          ? '<a href="' + escapeHtml(mapUrl) + '" target="_blank" rel="noopener noreferrer" class="btn-luxury btn-luxury--outline" style="width: 100%; min-height: 42px; padding: 0.55rem 1rem; font-size: 0.88rem;">' + escapeHtml(Lang.t('eventMapOpen')) + '</a>'
+          ? '<a href="' + escapeHtml(mapUrl) + '" target="_blank" rel="noopener noreferrer" class="btn-luxury btn-luxury--outline" style="width: auto; min-height: 38px; padding: 0.45rem 0.9rem; font-size: 0.82rem;">' + escapeHtml(Lang.t('eventMapOpen')) + '</a>'
           : '<span style="display: inline-block; font-size: 0.84rem; color: var(--ink-muted); font-style: italic;">' + escapeHtml(Lang.t('eventMapPending')) + '</span>';
 
         return (
+          dayHeading +
           '<article class="event-card">' +
           '<div>' +
           '<div class="event-card__index">' + badgeNumber + '</div>' +
-          '<h3 class="event-card__title">' + escapeHtml(title) + '</h3>' +
+          '<h4 class="event-card__title">' + escapeHtml(title) + '</h4>' +
           '<ul class="event-card__meta">' +
           '<li><span class="event-card__icon" aria-hidden="true">&#128197;</span><span><strong>' + escapeHtml(Lang.t('eventDateLabel')) + ':</strong> ' + escapeHtml(dateStr) + '</span></li>' +
           '<li><span class="event-card__icon" aria-hidden="true">&#128338;</span><span><strong>' + escapeHtml(Lang.t('eventTimeLabel')) + ':</strong> ' + escapeHtml(timeStr) + '</span></li>' +
