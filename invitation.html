@@ -63,8 +63,6 @@
         <a href="#schedule" data-i18n="navSchedule">កម្មវិធីមង្គលការ</a>
         <a href="#location" data-i18n="navLocation">ទីតាំង</a>
         <a href="#gallery" data-i18n="navGallery">រូបភាព</a>
-        <a href="#rsvp" data-i18n="navRsvp">ការបញ្ជាក់</a>
-        <a href="#wishes" data-i18n="navWishes">ពាក្យជូនពរ</a>
       </nav>
 
       <div class="header-controls">
@@ -112,8 +110,6 @@
         <li><a href="#schedule"><span data-i18n="navSchedule">កម្មវិធីមង្គលការ</span><span>•</span></a></li>
         <li><a href="#location"><span data-i18n="navLocation">ទីតាំងប្រារព្ធពិធី</span><span>•</span></a></li>
         <li><a href="#gallery"><span data-i18n="navGallery">រូបភាព</span><span>•</span></a></li>
-        <li><a href="#rsvp"><span data-i18n="navRsvp">ការបញ្ជាក់ការចូលរួម</span><span>•</span></a></li>
-        <li><a href="#wishes"><span data-i18n="navWishes">ពាក្យជូនពរ</span><span>•</span></a></li>
       </ul>
     </div>
 
@@ -180,7 +176,6 @@
           </p>
 
           <div class="hero-intro__actions">
-            <a href="#rsvp" class="btn-luxury" data-i18n="btnConfirmAttendance">បញ្ជាក់ការចូលរួម (RSVP)</a>
             <a href="#schedule" class="btn-luxury btn-luxury--outline" data-i18n="btnViewSchedule">ទស្សនាកម្មវិធី</a>
           </div>
         </div>
@@ -611,163 +606,7 @@
     </section>
 
     <!-- ====================================================================
-         SECTION 7: RSVP FORM (Connected to Supabase)
-         ==================================================================== -->
-    <section id="rsvp" class="wedding-section wedding-section--ivory">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-kicker">RSVP</span>
-          <h2 class="section-title" data-i18n="rsvpTitle">ការបញ្ជាក់ការចូលរួម</h2>
-          <div class="khmer-divider" aria-hidden="true">
-            <span class="khmer-divider__line"></span>
-            <svg class="khmer-divider__motif" viewBox="0 0 40 24" fill="none">
-              <path d="M20 2 L25 12 L20 22 L15 12 Z" fill="currentColor" opacity="0.85"/>
-              <circle cx="8" cy="12" r="2.2" fill="currentColor"/>
-              <circle cx="32" cy="12" r="2.2" fill="currentColor"/>
-            </svg>
-            <span class="khmer-divider__line"></span>
-          </div>
-          <p class="section-subtitle" data-i18n="rsvpSubtitle">
-            សូមមេត្តាបញ្ជាក់វត្តមានរបស់លោកអ្នក ដើម្បីយើងខ្ញុំរៀបចំទទួលស្វាគមន៍យ៉ាងកក់ក្តៅបំផុត។
-          </p>
-        </div>
-
-        <div class="rsvp-card reveal">
-          <form id="rsvp-form" novalidate>
-            <!-- Honeypot spam trap -->
-            <div class="honeypot-field" aria-hidden="true">
-              <label for="rsvp-website">Website</label>
-              <input type="text" id="rsvp-website" name="website" tabindex="-1" autocomplete="off">
-            </div>
-
-            <div class="form-grid">
-              <div class="form-group">
-                <label class="form-label" for="rsvp-name" data-i18n="labelGuestName">ឈ្មោះពេញរបស់ភ្ញៀវ *</label>
-                <input class="form-control" type="text" id="rsvp-name" name="guest_name" required maxlength="120" data-i18n-placeholder="placeholderGuestName" placeholder="ឧ. សុខ ចាន់ណា">
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="rsvp-phone" data-i18n="labelPhone">លេខទូរស័ព្ទ (ស្រេចចិត្ត)</label>
-                <input class="form-control" type="tel" id="rsvp-phone" name="phone" maxlength="30" data-i18n-placeholder="placeholderPhone" placeholder="012 345 678">
-              </div>
-
-              <div class="form-group form-group--full">
-                <span class="form-label" data-i18n="labelAttendance">ការបញ្ជាក់វត្តមាន *</span>
-                <div class="attendance-options">
-                  <div class="attendance-radio">
-                    <input type="radio" id="attend-yes" name="attendance_status" value="attending" checked>
-                    <label for="attend-yes" data-i18n="optionAttendYes">បាទ/ចាស ខ្ញុំនឹងចូលរួម</label>
-                  </div>
-                  <div class="attendance-radio">
-                    <input type="radio" id="attend-no" name="attendance_status" value="not_attending">
-                    <label for="attend-no" data-i18n="optionAttendNo">សូមអភ័យទោស មិនអាចចូលរួមបាន</label>
-                  </div>
-                </div>
-              </div>
-
-              <div class="form-group form-group--full" id="guest-count-group">
-                <label class="form-label" for="rsvp-guests" data-i18n="labelGuestCount">ចំនួនភ្ញៀវចូលរួម</label>
-                <select class="form-control" id="rsvp-guests" name="guest_count">
-                  <option value="1">1</option>
-                  <option value="2">2</option>
-                  <option value="3">3</option>
-                  <option value="4">4</option>
-                  <option value="5">5</option>
-                  <option value="6">6</option>
-                  <option value="7">7</option>
-                  <option value="8">8</option>
-                  <option value="9">9</option>
-                  <option value="10">10</option>
-                </select>
-              </div>
-
-              <div class="form-group form-group--full">
-                <label class="form-label" for="rsvp-message" data-i18n="labelMessage">ពាក្យជូនពរ ឬសារផ្ញើជូនគូស្វាមីភរិយា</label>
-                <textarea class="form-control" id="rsvp-message" name="message" maxlength="800" data-i18n-placeholder="placeholderMessage" placeholder="សូមសរសេរពាក្យជូនពរដ៏ល្អប្រពៃនៅទីនេះ..."></textarea>
-              </div>
-
-              <div class="form-group form-group--full">
-                <label class="form-checkbox">
-                  <input type="checkbox" id="rsvp-share-wish" checked>
-                  <span data-i18n="shareWishLabel">បង្ហាញពាក្យជូនពរនេះនៅលើជញ្ជាំងជូនពរ (បន្ទាប់ពីត្រួតពិនិត្យ)</span>
-                </label>
-              </div>
-
-              <div class="form-group form-group--full" style="margin-top: 0.4rem;">
-                <button type="submit" class="btn-luxury" id="rsvp-submit-btn" style="width: 100%;">
-                  <span class="btn-spinner" aria-hidden="true"></span>
-                  <span data-i18n="submitRsvpBtn">ផ្ញើការបញ្ជាក់ការចូលរួម</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="form-feedback" id="rsvp-feedback" role="status" aria-live="polite"></div>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SECTION 8: GUEST WISHES WALL
-         ==================================================================== -->
-    <section id="wishes" class="wedding-section wedding-section--cream">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-kicker">BLESSINGS &amp; WISHES</span>
-          <h2 class="section-title" data-i18n="wishesTitle">ពាក្យជូនពរពីភ្ញៀវកិត្តិយស</h2>
-          <div class="khmer-divider" aria-hidden="true">
-            <span class="khmer-divider__line"></span>
-            <svg class="khmer-divider__motif" viewBox="0 0 40 24" fill="none">
-              <path d="M20 2 L25 12 L20 22 L15 12 Z" fill="currentColor" opacity="0.85"/>
-              <circle cx="8" cy="12" r="2.2" fill="currentColor"/>
-              <circle cx="32" cy="12" r="2.2" fill="currentColor"/>
-            </svg>
-            <span class="khmer-divider__line"></span>
-          </div>
-          <p class="section-subtitle" data-i18n="wishesSubtitle">
-            រាល់ពាក្យជូនពរនឹងត្រូវបង្ហាញបន្ទាប់ពីការអនុម័ត ដើម្បីរក្សាសុវត្ថិភាព និងភាពថ្លៃថ្នូរ។
-          </p>
-        </div>
-
-        <div class="wishes-layout reveal">
-          <!-- Submit Standalone Wish -->
-          <div class="wish-form-card">
-            <h3 style="color: var(--burgundy); margin-bottom: 1rem;" data-i18n="wishFormHeading">ផ្ញើពាក្យជូនពរ</h3>
-            <form id="wish-form" novalidate>
-              <div class="honeypot-field" aria-hidden="true">
-                <label for="wish-company">Company</label>
-                <input type="text" id="wish-company" name="company" tabindex="-1" autocomplete="off">
-              </div>
-
-              <div class="form-group" style="margin-bottom: 1rem;">
-                <label class="form-label" for="wish-name" data-i18n="labelWishName">ឈ្មោះរបស់លោកអ្នក *</label>
-                <input class="form-control" type="text" id="wish-name" name="guest_name" required maxlength="120" data-i18n-placeholder="placeholderGuestName" placeholder="ឧ. សុខ ចាន់ណា">
-              </div>
-
-              <div class="form-group" style="margin-bottom: 1.15rem;">
-                <label class="form-label" for="wish-message" data-i18n="labelWishMessage">ពាក្យជូនពរ *</label>
-                <textarea class="form-control" id="wish-message" name="message" required maxlength="800" data-i18n-placeholder="placeholderMessage" placeholder="សូមសរសេរពាក្យជូនពរដ៏ល្អប្រពៃនៅទីនេះ..."></textarea>
-              </div>
-
-              <button type="submit" class="btn-luxury" id="wish-submit-btn" style="width: 100%;">
-                <span class="btn-spinner" aria-hidden="true"></span>
-                <span data-i18n="submitWishBtn">ផ្ញើពាក្យជូនពរ</span>
-              </button>
-
-              <div class="form-feedback" id="wish-feedback" role="status" aria-live="polite"></div>
-            </form>
-          </div>
-
-          <!-- Approved Wishes List -->
-          <div class="wishes-list" id="wishes-list" aria-live="polite">
-            <!-- Populated dynamically from Supabase `guest_wishes` (approval_status = 'approved') -->
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SECTION 9: WEDDING VENUE & GOOGLE MAPS
+         SECTION 7: WEDDING VENUE & GOOGLE MAPS
          ==================================================================== -->
     <section id="location" class="wedding-section wedding-section--ivory">
       <div class="container">
