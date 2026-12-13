@@ -25,9 +25,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Moul&family=Noto+Serif+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/style.css?v=20261213g">
-  <link rel="stylesheet" href="css/invitation.css?v=20261213g">
-  <link rel="stylesheet" href="css/responsive.css?v=20261213g">
+  <link rel="stylesheet" href="css/style.css?v=20261213h">
+  <link rel="stylesheet" href="css/invitation.css?v=20261213h">
+  <link rel="stylesheet" href="css/responsive.css?v=20261213h">
 </head>
 <body class="invitation-body lang-kh">
   <!-- Gold Scroll Progress Bar -->
@@ -201,42 +201,175 @@
           </p>
         </div>
 
-        <div class="couple-cards-grid reveal">
-          <!-- Bride Card -->
-          <article class="couple-profile-card">
-            <div class="couple-profile-card__media">
-              <div class="couple-profile-card__frame">
-                <img src="assets/images/photos/bride-portrait.jpg?v=20261213e" alt="Khom Seavlin portrait at Angkor Wat">
-              </div>
-              <span class="couple-profile-card__role" data-i18n="brideRole">កូនស្រីនាម • The Bride</span>
-            </div>
-            <div class="couple-profile-card__body">
-              <h3 class="couple-profile-card__name" data-i18n="brideFullDisplay">កញ្ញា ខុម សៀវលីន</h3>
-              <p class="couple-profile-card__latin">KHOM SEAVLIN</p>
-              <div class="couple-profile-card__ornament" aria-hidden="true"><span></span><i></i><span></span></div>
-              <p class="couple-profile-card__bio" data-i18n="brideBio">
-                បុត្រីរបស់ លោក ហេង សុខុម និង លោកស្រី ចំរើន សៀមហ៊ុំ — ពោរពេញដោយភាពទន់ភ្លន់ ភាពស្មោះត្រង់ និងក្តីស្រឡាញ់ចំពោះគ្រួសារ។
-              </p>
-            </div>
-          </article>
+        <!-- Reusable Ornate Cambodian Oval Cameo Frame & Flourish SVG Definitions -->
+        <svg aria-hidden="true" style="position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none;">
+          <defs>
+            <linearGradient id="cameoGoldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFF0C7"/>
+              <stop offset="30%" stop-color="#D6B477"/>
+              <stop offset="55%" stop-color="#F7E5B4"/>
+              <stop offset="80%" stop-color="#B88E42"/>
+              <stop offset="100%" stop-color="#8A6320"/>
+            </linearGradient>
+            <linearGradient id="cameoLeafGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F8E7BD"/>
+              <stop offset="60%" stop-color="#CFA45A"/>
+              <stop offset="100%" stop-color="#8C6423"/>
+            </linearGradient>
+            <linearGradient id="cameoBlossom" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FFFDF7"/>
+              <stop offset="65%" stop-color="#F5DFB0"/>
+              <stop offset="100%" stop-color="#D7AF67"/>
+            </linearGradient>
+          </defs>
+          <symbol id="khmer-oval-frame" viewBox="0 0 320 400">
+            <!-- Sculpted Multi-Ring Champagne Gold Oval Bezel -->
+            <ellipse cx="160" cy="198" rx="128" ry="160" fill="none" stroke="url(#cameoGoldRim)" stroke-width="11"/>
+            <ellipse cx="160" cy="198" rx="134" ry="166" fill="none" stroke="#8C6423" stroke-width="1.3" opacity="0.72"/>
+            <ellipse cx="160" cy="198" rx="123" ry="155" fill="none" stroke="#FFF9EB" stroke-width="1.8" opacity="0.92"/>
+            <ellipse cx="160" cy="198" rx="120.5" ry="152.5" fill="none" stroke="#800020" stroke-width="1.1" opacity="0.55"/>
 
-          <!-- Groom Card -->
-          <article class="couple-profile-card">
-            <div class="couple-profile-card__media">
-              <div class="couple-profile-card__frame">
-                <img src="assets/images/photos/groom-portrait.jpg?v=20261213e" alt="Hoeng Kimheng portrait at Angkor Wat">
+            <!-- Royal 12-o'clock Kbach Crown Crest -->
+            <g transform="translate(160, 31)">
+              <path d="M-24 6 C-16 -4, -8 -6, 0 -14 C8 -6, 16 -4, 24 6 C14 9, -14 9, -24 6 Z" fill="url(#cameoGoldRim)" stroke="#8A6320" stroke-width="1.1"/>
+              <path d="M-12 5 C-7 -1, -3 -3, 0 -8 C3 -3, 7 -1, 12 5 Z" fill="#FFF4D6" stroke="#9A7230" stroke-width="0.8"/>
+              <circle cx="-18" cy="4" r="2.1" fill="#800020"/>
+              <circle cx="18" cy="4" r="2.1" fill="#800020"/>
+              <circle cx="0" cy="0" r="3.4" fill="#800020" stroke="#F6E3B4" stroke-width="1"/>
+            </g>
+
+            <!-- Lower Floral & Leaf Crescent Wreath (Left & Right Mirrored) -->
+            <g>
+              <path d="M160 361 C116 361, 74 334, 48 286" fill="none" stroke="#8C6423" stroke-width="2.1" stroke-linecap="round"/>
+              <path d="M160 361 C204 361, 246 334, 272 286" fill="none" stroke="#8C6423" stroke-width="2.1" stroke-linecap="round"/>
+
+              <!-- Left Leaves -->
+              <path d="M62 308 C44 298, 38 282, 52 276 C62 284, 66 296, 62 308 Z" fill="url(#cameoLeafGold)" stroke="#7D581B" stroke-width="0.9"/>
+              <path d="M78 326 C58 320, 48 308, 60 298 C72 304, 78 314, 78 326 Z" fill="url(#cameoLeafGold)" stroke="#7D581B" stroke-width="0.9"/>
+              <path d="M102 344 C82 344, 72 334, 82 322 C94 324, 102 332, 102 344 Z" fill="url(#cameoLeafGold)" stroke="#7D581B" stroke-width="0.9"/>
+              <path d="M132 356 C114 364, 102 356, 110 344 C122 344, 130 348, 132 356 Z" fill="url(#cameoLeafGold)" stroke="#7D581B" stroke-width="0.9"/>
+
+              <!-- Right Leaves -->
+              <path d="M258 308 C276 298, 282 282, 268 276 C258 284, 254 296, 258 308 Z" fill="url(#cameoLeafGold)" stroke="#7D581B" stroke-width="0.9"/>
+              <path d="M242 326 C262 320, 272 308, 260 298 C248 304, 242 314, 242 326 Z" fill="url(#cameoLeafGold)" stroke="#7D581B" stroke-width="0.9"/>
+              <path d="M218 344 C238 344, 248 334, 238 322 C226 324, 218 332, 218 344 Z" fill="url(#cameoLeafGold)" stroke="#7D581B" stroke-width="0.9"/>
+              <path d="M188 356 C206 364, 218 356, 210 344 C198 344, 190 348, 188 356 Z" fill="url(#cameoLeafGold)" stroke="#7D581B" stroke-width="0.9"/>
+
+              <!-- Floral Blossoms Along Bottom Crescent -->
+              <g transform="translate(66, 314)">
+                <circle cx="0" cy="-7" r="6" fill="url(#cameoBlossom)" stroke="#9A7230" stroke-width="0.9"/>
+                <circle cx="6.5" cy="2" r="6" fill="url(#cameoBlossom)" stroke="#9A7230" stroke-width="0.9"/>
+                <circle cx="-6.5" cy="2" r="6" fill="url(#cameoBlossom)" stroke="#9A7230" stroke-width="0.9"/>
+                <circle cx="0" cy="0" r="3.4" fill="#800020"/>
+              </g>
+              <g transform="translate(106, 344)">
+                <circle cx="0" cy="-7.5" r="6.5" fill="url(#cameoBlossom)" stroke="#9A7230" stroke-width="0.9"/>
+                <circle cx="7" cy="2" r="6.5" fill="url(#cameoBlossom)" stroke="#9A7230" stroke-width="0.9"/>
+                <circle cx="-7" cy="2" r="6.5" fill="url(#cameoBlossom)" stroke="#9A7230" stroke-width="0.9"/>
+                <circle cx="0" cy="0" r="3.6" fill="#D6B477" stroke="#800020" stroke-width="1"/>
+              </g>
+              <g transform="translate(254, 314)">
+                <circle cx="0" cy="-7" r="6" fill="url(#cameoBlossom)" stroke="#9A7230" stroke-width="0.9"/>
+                <circle cx="6.5" cy="2" r="6" fill="url(#cameoBlossom)" stroke="#9A7230" stroke-width="0.9"/>
+                <circle cx="-6.5" cy="2" r="6" fill="url(#cameoBlossom)" stroke="#9A7230" stroke-width="0.9"/>
+                <circle cx="0" cy="0" r="3.4" fill="#800020"/>
+              </g>
+              <g transform="translate(214, 344)">
+                <circle cx="0" cy="-7.5" r="6.5" fill="url(#cameoBlossom)" stroke="#9A7230" stroke-width="0.9"/>
+                <circle cx="7" cy="2" r="6.5" fill="url(#cameoBlossom)" stroke="#9A7230" stroke-width="0.9"/>
+                <circle cx="-7" cy="2" r="6.5" fill="url(#cameoBlossom)" stroke="#9A7230" stroke-width="0.9"/>
+                <circle cx="0" cy="0" r="3.6" fill="#D6B477" stroke="#800020" stroke-width="1"/>
+              </g>
+
+              <!-- Center Bottom Grand Lotus / Rumduol Medallion -->
+              <g transform="translate(160, 358)">
+                <ellipse cx="0" cy="-10" rx="6.5" ry="9" fill="url(#cameoBlossom)" stroke="#8A6320" stroke-width="1"/>
+                <ellipse cx="-9.5" cy="-3" rx="8.5" ry="6" transform="rotate(-22 -9.5 -3)" fill="url(#cameoBlossom)" stroke="#8A6320" stroke-width="1"/>
+                <ellipse cx="9.5" cy="-3" rx="8.5" ry="6" transform="rotate(22 9.5 -3)" fill="url(#cameoBlossom)" stroke="#8A6320" stroke-width="1"/>
+                <ellipse cx="-6.5" cy="6" rx="7" ry="5.5" transform="rotate(20 -6.5 6)" fill="url(#cameoBlossom)" stroke="#8A6320" stroke-width="1"/>
+                <ellipse cx="6.5" cy="6" rx="7" ry="5.5" transform="rotate(-20 6.5 6)" fill="url(#cameoBlossom)" stroke="#8A6320" stroke-width="1"/>
+                <circle cx="0" cy="-1" r="4.5" fill="#800020" stroke="#F6E3B4" stroke-width="1.2"/>
+              </g>
+            </g>
+          </symbol>
+
+          <symbol id="cameo-flourish" viewBox="0 0 180 18">
+            <path d="M12 6 C46 15, 76 14, 90 4 C104 14, 134 15, 168 6" fill="none" stroke="#B68B42" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="12" cy="6" r="2.2" fill="#800020"/>
+            <circle cx="168" cy="6" r="2.2" fill="#800020"/>
+            <circle cx="90" cy="12" r="2.5" fill="#D6B477"/>
+          </symbol>
+        </svg>
+
+        <div class="couple-cameo-stage reveal">
+          <div class="couple-cameo-pair">
+            <!-- Groom Cameo Oval -->
+            <article class="couple-cameo-item">
+              <div class="cameo-oval-wrap">
+                <div class="cameo-oval-photo">
+                  <img src="assets/images/photos/groom-portrait.jpg?v=20261213h" alt="Hoeng Kimheng portrait at Angkor Wat">
+                </div>
+                <svg class="cameo-oval-frame-svg" viewBox="0 0 320 400" aria-hidden="true">
+                  <use href="#khmer-oval-frame"></use>
+                </svg>
               </div>
-              <span class="couple-profile-card__role" data-i18n="groomRole">កូនប្រុសនាម • The Groom</span>
-            </div>
-            <div class="couple-profile-card__body">
-              <h3 class="couple-profile-card__name" data-i18n="groomFullDisplay">លោក ហ៊ឹង គឹមហេង</h3>
-              <p class="couple-profile-card__latin">HOENG KIMHENG</p>
-              <div class="couple-profile-card__ornament" aria-hidden="true"><span></span><i></i><span></span></div>
-              <p class="couple-profile-card__bio" data-i18n="groomBio">
+              <span class="couple-cameo-role" data-i18n="groomRole">កូនប្រុសនាម • The Groom</span>
+              <h3 class="couple-cameo-name" data-i18n="groomFullDisplay">លោក ហ៊ឹង គឹមហេង</h3>
+              <p class="couple-cameo-latin">HOENG KIMHENG</p>
+              <svg class="cameo-flourish-svg" viewBox="0 0 180 18" aria-hidden="true">
+                <use href="#cameo-flourish"></use>
+              </svg>
+            </article>
+
+            <!-- Center Calligraphic Ampersand -->
+            <div class="couple-cameo-amp" aria-hidden="true">&amp;</div>
+
+            <!-- Bride Cameo Oval -->
+            <article class="couple-cameo-item">
+              <div class="cameo-oval-wrap">
+                <div class="cameo-oval-photo">
+                  <img src="assets/images/photos/bride-portrait.jpg?v=20261213h" alt="Khom Seavlin portrait at Angkor Wat">
+                </div>
+                <svg class="cameo-oval-frame-svg" viewBox="0 0 320 400" aria-hidden="true">
+                  <use href="#khmer-oval-frame"></use>
+                </svg>
+              </div>
+              <span class="couple-cameo-role" data-i18n="brideRole">កូនស្រីនាម • The Bride</span>
+              <h3 class="couple-cameo-name" data-i18n="brideFullDisplay">កញ្ញា ខុម សៀវលីន</h3>
+              <p class="couple-cameo-latin">KHOM SEAVLIN</p>
+              <svg class="cameo-flourish-svg" viewBox="0 0 180 18" aria-hidden="true">
+                <use href="#cameo-flourish"></use>
+              </svg>
+            </article>
+          </div>
+
+          <!-- Center Floral Garland Divider -->
+          <div class="couple-cameo-divider" aria-hidden="true">
+            <span></span>
+            <svg width="36" height="22" viewBox="0 0 40 24" fill="none">
+              <path d="M20 3 C23 9, 25 13, 20 21 C15 13, 17 9, 20 3 Z" fill="#D6B477" stroke="#800020" stroke-width="1"/>
+              <path d="M14 10 C8 7, 4 11, 7 16 C11 16, 13 13, 14 10 Z" fill="#F4DFB2" stroke="#9A7230" stroke-width="0.9"/>
+              <path d="M26 10 C32 7, 36 11, 33 16 C29 16, 27 13, 26 10 Z" fill="#F4DFB2" stroke="#9A7230" stroke-width="0.9"/>
+              <circle cx="20" cy="12" r="2.6" fill="#800020"/>
+            </svg>
+            <span></span>
+          </div>
+
+          <!-- Couple Family & Bio Details -->
+          <div class="couple-cameo-bios">
+            <div class="couple-bio-box">
+              <div class="couple-bio-box__title" data-i18n="groomFullDisplay">លោក ហ៊ឹង គឹមហេង</div>
+              <p class="couple-bio-box__text" data-i18n="groomBio">
                 បុត្រារបស់ លោក ស សាលី និង លោកស្រី អ៊ុក សុទ្ធី — ពោរពេញដោយការគោរព ទំនួលខុសត្រូវ និងក្តីស្រឡាញ់ដ៏ស្មោះស្ម័គ្រ។
               </p>
             </div>
-          </article>
+            <div class="couple-bio-box">
+              <div class="couple-bio-box__title" data-i18n="brideFullDisplay">កញ្ញា ខុម សៀវលីន</div>
+              <p class="couple-bio-box__text" data-i18n="brideBio">
+                បុត្រីរបស់ លោក ហេង សុខុម និង លោកស្រី ចំរើន សៀមហ៊ុំ — ពោរពេញដោយភាពទន់ភ្លន់ ភាពស្មោះត្រង់ និងក្តីស្រឡាញ់ចំពោះគ្រួសារ។
+              </p>
+            </div>
+          </div>
         </div>
 
         <!-- Configurable Relationship Timeline -->
