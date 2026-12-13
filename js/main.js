@@ -45,10 +45,6 @@
           dayHeading = '<h3 class="event-day-heading">' + escapeHtml(dayTitle) + '</h3>';
           previousDayGroup = dayGroup;
         }
-        var locStr =
-          lang === 'kh'
-            ? ev.location_kh || resolveLocalizedField(ev.location, 'kh')
-            : resolveLocalizedField(ev.location, 'en');
         var desc = lang === 'kh' ? ev.description_kh : ev.description_en;
         var badgeNumber = String(index + 1).padStart(2, '0');
 
@@ -61,7 +57,6 @@
           '<ul class="event-card__meta">' +
           '<li><span class="event-card__icon" aria-hidden="true">&#128197;</span><span><strong>' + escapeHtml(Lang.t('eventDateLabel')) + ':</strong> ' + escapeHtml(dateStr) + '</span></li>' +
           '<li><span class="event-card__icon" aria-hidden="true">&#128338;</span><span><strong>' + escapeHtml(Lang.t('eventTimeLabel')) + ':</strong> ' + escapeHtml(timeStr) + '</span></li>' +
-          '<li><span class="event-card__icon" aria-hidden="true">&#128205;</span><span><strong>' + escapeHtml(Lang.t('eventLocationLabel')) + ':</strong> ' + escapeHtml(locStr) + '</span></li>' +
           '</ul>' +
           '<p class="event-card__desc">' + escapeHtml(desc) + '</p>' +
           '</div>' +

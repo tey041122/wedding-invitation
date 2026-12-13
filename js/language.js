@@ -89,7 +89,6 @@
       scheduleFilterDay2: 'ថ្ងៃទី២ • ១៧ មករា',
       eventDateLabel: 'កាលបរិច្ឆេទ',
       eventTimeLabel: 'ម៉ោង',
-      eventLocationLabel: 'ទីតាំង',
 
       locationTitle: 'ទីតាំងប្រារព្ធពិធី និងទំនាក់ទំនង',
       venueStatusBadge: 'ទីតាំងប្រារព្ធពិធី • Venue & Contacts',
@@ -237,7 +236,6 @@
       scheduleFilterDay2: 'Day 2 • Sun 17 Jan',
       eventDateLabel: 'Date',
       eventTimeLabel: 'Time',
-      eventLocationLabel: 'Location',
 
       locationTitle: 'Wedding Location & Contacts',
       venueStatusBadge: 'Venue & Host Contacts',
