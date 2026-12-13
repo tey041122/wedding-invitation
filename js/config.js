@@ -23,7 +23,7 @@
       groomFatherEn: 'MR. SOR SALY',
       groomMotherEn: 'MRS. OUK SOTHY',
       brideFatherKh: 'លោក ហេង សុខុម',
-      brideMotherKh: 'លោកស្រី ចំរើន សៀមហ៊ុំ',
+      brideMotherKh: 'លោកស្រី ចំរើន សៀមហុី',
       brideFatherEn: 'MR. HENG SOKHUM',
       brideMotherEn: 'MRS. CHAM ROEUNSEAM',
     },
