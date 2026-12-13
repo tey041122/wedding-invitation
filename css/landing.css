@@ -323,6 +323,19 @@ body.lang-en .summary-kicker {
   contain: layout style;
 }
 
+.gatefold-overlay img.is-loaded {
+  animation: coverImageReveal 0.55s ease-out both;
+}
+
+.gatefold-overlay .arch-angkor-reflection img {
+  --cover-image-opacity: 0.92;
+}
+
+@keyframes coverImageReveal {
+  from { opacity: 0; }
+  to { opacity: var(--cover-image-opacity, 1); }
+}
+
 .gatefold-overlay.is-finished {
   opacity: 0;
   visibility: hidden;
@@ -766,6 +779,10 @@ body.lang-en .summary-kicker {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .gatefold-overlay img.is-loaded {
+    animation: none;
+  }
+
   .gatefold-door,
   .ribbon-arm,
   .gold-leaves,

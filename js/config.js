@@ -225,7 +225,7 @@
     // Option B (Local MP3): Place `assets/audio/perfect.mp3` in the folder.
     // Fallback: Gentle 6/8 wedding chime plays automatically if neither is available.
     youtubeVideoId: '',
-    audioSrc: 'assets/audio/perfect.mp3',
+    audioSrc: '',
 
     // Supabase Public Client Credentials (SAFE for frontend when RLS is enabled)
     supabase: {

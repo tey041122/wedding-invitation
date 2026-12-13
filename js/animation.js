@@ -425,6 +425,39 @@
 
     if (!gatefold) return;
 
+    gatefold.querySelectorAll('img').forEach(function (image) {
+      var markImageReady = function () {
+        image.classList.add('is-loaded');
+      };
+
+      var reportImageError = function () {
+        markImageReady();
+        console.error('Cover image failed to load:', image.currentSrc || image.src);
+      };
+
+      var decodeImage = function () {
+        if (!image.naturalWidth) {
+          reportImageError();
+          return;
+        }
+
+        if (typeof image.decode !== 'function') {
+          markImageReady();
+          return;
+        }
+
+        image.decode().then(markImageReady).catch(reportImageError);
+      };
+
+      if (image.complete) {
+        decodeImage();
+        return;
+      }
+
+      image.addEventListener('load', decodeImage, { once: true });
+      image.addEventListener('error', reportImageError, { once: true });
+    });
+
     var finishTimer = null;
 
     var openGatefold = function (e) {
